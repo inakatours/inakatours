@@ -228,10 +228,6 @@
       line-height:1.62;font-weight:300;
       color:var(--paper) !important;
     }
-    .drop::first-letter{
-      float:left;font-size:3.5em;line-height:.82;
-      padding:.06em .1em 0 0;font-weight:400;color:var(--paper);
-    }
 
     /* ---------- MEDIA ---------- */
     figure{margin:clamp(44px,7vw,80px) 0}
@@ -255,37 +251,8 @@
     .vframe video{width:100%;height:auto}
 
     /* portrait video, inset */
-    .vportrait{
-      width:min(86vw,420px);margin-left:auto;margin-right:auto;
-    }
-    .vportrait video{width:100%;height:auto;border-radius:2px}
 
     /* ---------- FLOW ---------- */
-    .flow{
-      margin:clamp(44px,7vw,76px) auto;
-      max-width:var(--measure);padding:0 24px;
-    }
-    .flow ol{list-style:none}
-    .flow li{
-      position:relative;padding:0 0 30px 34px;
-      font-family:Inter,sans-serif;font-size:.92rem;line-height:1.55;
-      color:rgba(236,233,224,.9);letter-spacing:.005em;
-    }
-    .flow li:last-child{padding-bottom:0}
-    .flow li::before{
-      content:"";position:absolute;left:4px;top:8px;
-      width:7px;height:7px;border-radius:50%;
-      background:var(--paper);opacity:.85;
-    }
-    .flow li::after{
-      content:"";position:absolute;left:7px;top:18px;bottom:2px;
-      width:1px;background:var(--rule);
-    }
-    .flow li:last-child::after{display:none}
-    .flow li em{
-      display:block;font-family:"Cormorant Garamond",serif;
-      font-style:italic;font-size:1.02rem;color:var(--paper-dim);margin-top:3px;
-    }
 
     /* ---------- QUOTE ---------- */
     .quote{
@@ -307,23 +274,6 @@
       margin:0 auto 30px;
     }
 
-    /* ---------- SEE IT ---------- */
-    .seeit{
-      margin:clamp(40px,6vw,64px) auto 0;max-width:var(--measure);padding:0 24px;
-    }
-    .seeit a{
-      display:flex;align-items:baseline;gap:12px;
-      text-decoration:none;border-top:1px solid var(--rule);
-      padding:18px 0 0;transition:border-color .3s ease;
-    }
-    .seeit a:hover{border-top-color:rgba(236,233,224,.42)}
-    .seeit .k{
-      font-family:Montserrat,sans-serif;font-size:.62rem;letter-spacing:.22em;
-      text-transform:uppercase;color:var(--red);white-space:nowrap;
-    }
-    .seeit .v{font-size:1.06rem;color:var(--paper);opacity:.92}
-    .seeit .v::after{content:" →";opacity:.6}
-
     /* ---------- CLOSING / CTA ---------- */
     .closing{
       padding:clamp(80px,12vw,150px) 0 0;
@@ -339,9 +289,9 @@
     .cta-head p{color:rgba(236,233,224,.8)}
     .cards{
       max-width:1060px;margin:0 auto;padding:0 24px;
-      display:grid;grid-template-columns:repeat(2,1fr);gap:18px;
+      display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
     }
-    @media(max-width:760px){.cards{grid-template-columns:1fr}}
+    @media(max-width:900px){.cards{grid-template-columns:1fr;max-width:var(--measure)}}
     .card{
       display:block;text-decoration:none;position:relative;
       border:1px solid var(--rule);border-radius:3px;overflow:hidden;
@@ -406,9 +356,7 @@
 <header class="s-nav" id="snav">
   <a href="/" aria-label="Inaka Tours Japan — home"><img src="/images/logo.png" alt="Inaka Tours Japan" /></a>
   <nav class="s-nav-links" aria-label="Primary">
-    <a href="/#tours" class="s-nav-hide">Tours</a>
-    <a href="/pearl-farm-experience-ise-shima/" class="s-nav-hide">Pearls</a>
-    <a href="/#about" class="s-nav-hide">About</a>
+    <a href="/#tours">Tours</a>
     <a href="/#contact" class="s-nav-cta">Contact</a>
   </nav>
 </header>
@@ -444,7 +392,6 @@
       <img src="/images/ise-story-town-lanterns.jpg" width="1700" height="957"
            alt="Paper lanterns strung above a stone-paved street of wooden shopfronts in Ise at dusk" loading="lazy" decoding="async" />
     </div>
-    <figcaption>Evening on the old street near the shrine. Most of what holds this region together is not announced anywhere.</figcaption>
   </figure>
 </section>
 
@@ -455,7 +402,7 @@
       <span class="eyebrow chapter-num">Chapter One</span>
       <h2>The shrine at the centre</h2>
     </div>
-    <p class="rv drop">At the centre of everything that connects in this region stands Jingu — the Shrine of Ise.</p>
+    <p class="rv">At the centre of everything that connects in this region stands Jingu — the Shrine of Ise.</p>
     <p class="rv">Of the roughly 80,000 shrines in Japan, Jingu is spoken of as one apart. The name is not a single building. It covers 125 shrines altogether: the Naiku and the Geku that most people mean when they say <em>Ise Jingu</em>, and a great many more beyond them.</p>
     <p class="rv">Beyond the halls, Jingu holds something like 5,500 hectares of forest, along with sacred rice fields and the places where salt is made. That is a quarter of the city of Ise — about the size of Tokyo's Setagaya ward.</p>
     <p class="rv">And it is the forest, more than the buildings, that ties this shrine to everything around it.</p>
@@ -466,15 +413,7 @@
       <img src="/images/ise-story-rice-river.jpg" width="1700" height="957"
            alt="Rice paddies and a small river running out towards low green mountains in Ise-Shima" loading="lazy" decoding="async" />
     </div>
-    <figcaption>Rice, water and the hills behind them. The shrine's land includes fields like these.</figcaption>
   </figure>
-
-  <div class="seeit rv">
-    <a href="/#tours">
-      <span class="k">See it</span>
-      <span class="v">Walk the Naiku and its forest with a local guide</span>
-    </a>
-  </div>
 </section>
 
 <!-- ============ II — WATER ============ -->
@@ -497,18 +436,8 @@
         <source src="/images/ise-story-river.mp4" type="video/mp4" />
       </video>
     </div>
-    <figcaption>First light on the mountain, and the river carrying what the forest let go.</figcaption>
   </figure>
 
-  <div class="flow rv" aria-label="How water moves through Ise-Shima">
-    <ol>
-      <li>The forest of Jingu<em>rain, and soil deep enough to hold it</em></li>
-      <li>The Miyagawa, the Isuzugawa and the small rivers<em>carrying the nutrients downhill</em></li>
-      <li>Ise Bay and Ago Bay<em>where the water is held, not lost</em></li>
-      <li>The open sea around the peninsula<em>and out to the Kuroshio</em></li>
-      <li>Plankton, and everything that eats them<em>the reason this coast is worth fishing</em></li>
-    </ol>
-  </div>
 
   <figure class="rv">
     <div class="bleed">
@@ -541,7 +470,6 @@
       <img src="/images/ise-story-coast-sunset.jpg" width="1900" height="816"
            alt="Waves coming in to the Ise-Shima coast at sunset" loading="lazy" decoding="async" />
     </div>
-    <figcaption>“Where the waves come in from the distant eternal world, fold upon fold, and return.”</figcaption>
   </figure>
 
   <div class="wrap">
@@ -566,7 +494,6 @@
       <img src="/images/ise-story-ago-bay.jpg" width="1900" height="816"
            alt="Ago Bay from Yokoyama Observatory — dozens of forested islands set in calm blue inlets" loading="lazy" decoding="async" />
     </div>
-    <figcaption>Ago Bay from above. Every one of those inlets was a valley before the sea came up into it.</figcaption>
   </figure>
 
   <figure class="rv">
@@ -576,15 +503,7 @@
         <source src="/images/ise-story-channel.mp4" type="video/mp4" />
       </video>
     </div>
-    <figcaption>A working boat threading one of the narrow channels this coastline is full of.</figcaption>
   </figure>
-
-  <div class="seeit rv">
-    <a href="/#tours">
-      <span class="k">See it</span>
-      <span class="v">Yokoyama Observatory, and the bay from the water</span>
-    </a>
-  </div>
 </section>
 
 <!-- ============ V — THE DIVERS ============ -->
@@ -607,7 +526,6 @@
       <img src="/images/ise-story-seaweed.jpg" width="1000" height="1501"
            alt="Hands in gloves sorting freshly harvested seaweed from a red net on a quayside" loading="lazy" decoding="async" />
     </div>
-    <figcaption>Before the dive, and what comes back. Both of these are ordinary working mornings here.</figcaption>
   </figure>
 
   <figure class="rv">
@@ -615,23 +533,8 @@
       <img src="/images/ise-story-ama-sea.jpg" width="1700" height="957"
            alt="An ama diver at the surface among shallow rocks on the Ise-Shima coast" loading="lazy" decoding="async" />
     </div>
-    <figcaption>Shallow, rocky, sunlit — the exact water a free-diver can work.</figcaption>
   </figure>
 
-  <figure class="rv vportrait">
-    <video poster="/images/ise-story-sea-poster.jpg" muted loop playsinline preload="none"
-           data-lazyvid aria-label="Fish moving through clear shallow green water in Ise-Shima">
-      <source src="/images/ise-story-sea.mp4" type="video/mp4" />
-    </video>
-    <figcaption style="padding:0;max-width:none;">Sunlight all the way to the bottom. This is what the shape of the coast produces.</figcaption>
-  </figure>
-
-  <div class="seeit rv">
-    <a href="/#tours">
-      <span class="k">See it</span>
-      <span class="v">Ama diver culture, and the seafood that comes with it</span>
-    </a>
-  </div>
 </section>
 
 <!-- ============ VI — THE PEARL ============ -->
@@ -653,15 +556,7 @@
       <img src="/images/ise-story-pearl-hand.jpg" width="1700" height="957"
            alt="Three freshly harvested akoya pearls resting on an open palm" loading="lazy" decoding="async" />
     </div>
-    <figcaption>Out of the shell, still wet. The whole chain — forest, river, bay, diver — ends up here.</figcaption>
   </figure>
-
-  <div class="seeit rv">
-    <a href="/pearl-farm-experience-ise-shima/">
-      <span class="k">See it</span>
-      <span class="v">Harvest your own pearl at a working family farm</span>
-    </a>
-  </div>
 </section>
 
 <!-- ============ CLOSING ============ -->
@@ -713,15 +608,6 @@
       </div>
     </a>
 
-    <a class="card rv" href="/#tours">
-      <img src="/images/ise-story-ama-sea.jpg" alt="" loading="lazy" decoding="async" />
-      <div class="card-body">
-        <span class="eyebrow">The divers</span>
-        <h3>Ama culture and local seafood</h3>
-        <p>The coast the divers work, the villages they come from, and what gets eaten at the end of it.</p>
-        <span class="go">Ise-Shima Tour</span>
-      </div>
-    </a>
 
     <a class="card rv" href="/pearl-farm-experience-ise-shima/">
       <img src="/images/ise-story-pearl-hand.jpg" alt="" loading="lazy" decoding="async" />
@@ -735,7 +621,7 @@
   </div>
 
   <div class="cta-foot">
-    <p class="rv">Tell us what you'd like to see, and we'll build the day around it.</p>
+    <p class="rv">A custom tour is also possible, as a paid option on the Ise-Shima tour.</p>
     <a class="btn-red rv" href="/#contact">Get in touch</a>
   </div>
 </section>
