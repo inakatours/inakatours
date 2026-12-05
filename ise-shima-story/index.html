@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-79HEW88DH0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-79HEW88DH0', {
+      linker: { domains: ['inakatour.com', 'guide.inakatour.com'] }
+    });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      var name = null;
+      if (href.indexOf('mailto:') >= 0) name = 'click_contact';
+      else if (href.indexOf('/book') >= 0) name = 'click_book_tour';
+      else if (href.indexOf('wa.me') >= 0) name = 'click_contact';
+      else if (href.indexOf('pearl-farm-experience') >= 0) name = 'click_pearl_page';
+      else if (href.indexOf('inakatour.com/#') >= 0 || href.charAt(0) === '/') name = 'click_to_tours';
+      if (name) gtag('event', name, { link_url: href, page: 'ise_shima_story' });
+    });
+  </script>
+  <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon" />
+
+  <title>The Circle of Ise-Shima | How a Shrine, a Coastline, Its Divers and Its Pearls Hold Together</title>
+  <meta name="description" content="Rain on the forest of Ise Jingu becomes the rivers, the bays, and finally the sea that feeds the ama divers and the world's first cultured pearls. A long read on how Ise-Shima, Japan fits together — and where to stand to see it." />
+  <link rel="canonical" href="https://www.inakatour.com/ise-shima-story/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Inaka Tours Japan" />
+  <meta property="og:title" content="The Circle of Ise-Shima" />
+  <meta property="og:description" content="Mountains, water, divers and pearls — and why, in Ise-Shima, they all belong to the same story." />
+  <meta property="og:url" content="https://www.inakatour.com/ise-shima-story/" />
+  <meta property="og:image" content="https://www.inakatour.com/images/ise-story-river-sunrise.jpg" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Circle of Ise-Shima" />
+  <meta name="twitter:description" content="Mountains, water, divers and pearls — and why, in Ise-Shima, they all belong to the same story." />
+  <meta name="twitter:image" content="https://www.inakatour.com/images/ise-story-river-sunrise.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ise-Shima Tours", "item": "https://www.inakatour.com/" },
+          { "@type": "ListItem", "position": 2, "name": "The Circle of Ise-Shima", "item": "https://www.inakatour.com/ise-shima-story/" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "The Circle of Ise-Shima",
+        "description": "How the forest of Ise Jingu, the ria coastline, the ama divers and the world's first cultured pearls hold one another up in Ise-Shima, Mie, Japan.",
+        "image": [
+          "https://www.inakatour.com/images/ise-story-river-sunrise.jpg",
+          "https://www.inakatour.com/images/ise-story-ago-bay.jpg",
+          "https://www.inakatour.com/images/ise-story-ama-sea.jpg"
+        ],
+        "inLanguage": "en",
+        "mainEntityOfPage": "https://www.inakatour.com/ise-shima-story/",
+        "author": {
+          "@type": "Organization",
+          "name": "Inaka Tours Japan",
+          "url": "https://www.inakatour.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Inaka Tours Japan",
+          "url": "https://www.inakatour.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.inakatour.com/images/logo.png"
+          }
+        },
+        "about": [
+          { "@type": "Place", "name": "Ise Jingu" },
+          { "@type": "Place", "name": "Ago Bay" },
+          { "@type": "Place", "name": "Ise-Shima, Mie, Japan" },
+          { "@type": "Thing", "name": "Ama divers" },
+          { "@type": "Thing", "name": "Akoya pearl cultivation" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root{
+      --ink:#0d0e0c;
+      --ink-2:#14160f;
+      --paper:#ece9e0;
+      --paper-dim:#a9a69c;
+      --rule:rgba(236,233,224,.16);
+      --red:#c8321e;
+      --measure:36rem;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{
+      background:var(--ink);
+      color:var(--paper);
+      font-family:"Cormorant Garamond",serif;
+      font-size:1.22rem;
+      line-height:1.85;
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+    img,video{display:block;max-width:100%}
+    a{color:inherit}
+
+    .eyebrow{
+      font-family:Montserrat,sans-serif;
+      font-size:.66rem;
+      letter-spacing:.26em;
+      text-transform:uppercase;
+      font-weight:500;
+      color:var(--paper-dim);
+    }
+
+    /* ---------- NAV ---------- */
+    .s-nav{
+      position:fixed;top:0;left:0;right:0;z-index:50;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:20px 40px;
+      transition:background .4s ease,padding .4s ease,border-color .4s ease;
+      border-bottom:1px solid transparent;
+    }
+    .s-nav.is-stuck{
+      background:rgba(13,14,12,.86);
+      backdrop-filter:saturate(140%) blur(14px);
+      -webkit-backdrop-filter:saturate(140%) blur(14px);
+      border-bottom-color:var(--rule);
+      padding:12px 40px;
+    }
+    .s-nav a{text-decoration:none}
+    .s-nav img{height:36px;width:auto}
+    .s-nav-links{display:flex;align-items:center;gap:26px}
+    .s-nav-links a{
+      font-family:Montserrat,sans-serif;font-size:.7rem;letter-spacing:.14em;
+      text-transform:uppercase;color:var(--paper);opacity:.78;transition:opacity .25s ease;
+    }
+    .s-nav-links a:hover{opacity:1}
+    .s-nav-cta{
+      background:var(--red);color:#fff !important;opacity:1 !important;
+      padding:9px 20px;border-radius:999px;
+    }
+    .s-nav-cta:hover{filter:brightness(1.08)}
+    @media(max-width:760px){
+      .s-nav{padding:14px 18px}
+      .s-nav.is-stuck{padding:10px 18px}
+      .s-nav img{height:28px}
+      .s-nav-links{gap:14px}
+      .s-nav-links a{font-size:.6rem;letter-spacing:.1em}
+      .s-nav-hide{display:none}
+    }
+
+    /* ---------- HERO ---------- */
+    .hero{
+      position:relative;min-height:100svh;
+      display:flex;align-items:flex-end;
+      overflow:hidden;
+    }
+    .hero-media{position:absolute;inset:0}
+    .hero-media video,.hero-media img{
+      width:100%;height:100%;object-fit:cover;object-position:center;
+    }
+    .hero-media::after{
+      content:"";position:absolute;inset:0;
+      background:
+        linear-gradient(to top,rgba(13,14,12,.92) 0%,rgba(13,14,12,.62) 22%,rgba(13,14,12,.14) 52%,rgba(13,14,12,.06) 74%,rgba(13,14,12,.34) 100%);
+    }
+    .hero-inner{
+      position:relative;z-index:2;width:100%;
+      padding:0 40px 86px;
+    }
+    .hero h1{
+      font-weight:300;
+      font-size:clamp(2.9rem,9vw,6.6rem);
+      line-height:1.02;
+      letter-spacing:-.01em;
+      margin:18px 0 22px;
+      max-width:16ch;
+    }
+    .hero-sub{
+      font-size:clamp(1.05rem,2vw,1.45rem);
+      font-weight:300;
+      font-style:italic;
+      color:rgba(236,233,224,.84);
+      max-width:40ch;line-height:1.6;
+    }
+    .hero-scroll{
+      margin-top:40px;display:flex;align-items:center;gap:12px;
+      font-family:Montserrat,sans-serif;font-size:.62rem;
+      letter-spacing:.26em;text-transform:uppercase;color:var(--paper-dim);
+    }
+    .hero-scroll span.line{
+      display:block;width:52px;height:1px;background:var(--paper-dim);
+      transform-origin:left;animation:pull 2.6s ease-in-out infinite;
+    }
+    @keyframes pull{0%,100%{transform:scaleX(.4);opacity:.45}50%{transform:scaleX(1);opacity:1}}
+    @media(max-width:760px){.hero-inner{padding:0 20px 56px}}
+
+    /* ---------- LAYOUT ---------- */
+    .wrap{max-width:var(--measure);margin:0 auto;padding:0 24px}
+    .chapter{padding:clamp(72px,11vw,140px) 0 0}
+    .chapter-head{margin-bottom:38px}
+    .chapter-num{display:block;margin-bottom:14px}
+    .chapter h2{
+      font-weight:300;
+      font-size:clamp(2rem,4.6vw,3.1rem);
+      line-height:1.12;letter-spacing:-.005em;
+    }
+    .chapter p{margin-bottom:1.35em;color:rgba(236,233,224,.9)}
+    .chapter p:last-child{margin-bottom:0}
+    .lead{
+      font-size:clamp(1.35rem,2.7vw,1.72rem);
+      line-height:1.62;font-weight:300;
+      color:var(--paper) !important;
+    }
+    .drop::first-letter{
+      float:left;font-size:3.5em;line-height:.82;
+      padding:.06em .1em 0 0;font-weight:400;color:var(--paper);
+    }
+
+    /* ---------- MEDIA ---------- */
+    figure{margin:clamp(44px,7vw,80px) 0}
+    .bleed{width:100vw;margin-left:50%;transform:translateX(-50%)}
+    .bleed img,.bleed video{width:100%;height:auto}
+    figcaption{
+      font-family:Inter,sans-serif;font-size:.76rem;line-height:1.6;
+      color:var(--paper-dim);letter-spacing:.01em;
+      margin-top:14px;padding:0 24px;max-width:var(--measure);
+      margin-left:auto;margin-right:auto;
+    }
+    .pair{
+      display:grid;grid-template-columns:1fr 1fr;gap:14px;
+      width:min(100vw,1180px);margin-left:50%;transform:translateX(-50%);
+      padding:0 14px;
+    }
+    .pair img{width:100%;height:100%;object-fit:cover}
+    @media(max-width:700px){.pair{grid-template-columns:1fr}}
+
+    .vframe{position:relative;background:#000}
+    .vframe video{width:100%;height:auto}
+
+    /* portrait video, inset */
+    .vportrait{
+      width:min(86vw,420px);margin-left:auto;margin-right:auto;
+    }
+    .vportrait video{width:100%;height:auto;border-radius:2px}
+
+    /* ---------- FLOW ---------- */
+    .flow{
+      margin:clamp(44px,7vw,76px) auto;
+      max-width:var(--measure);padding:0 24px;
+    }
+    .flow ol{list-style:none}
+    .flow li{
+      position:relative;padding:0 0 30px 34px;
+      font-family:Inter,sans-serif;font-size:.92rem;line-height:1.55;
+      color:rgba(236,233,224,.9);letter-spacing:.005em;
+    }
+    .flow li:last-child{padding-bottom:0}
+    .flow li::before{
+      content:"";position:absolute;left:4px;top:8px;
+      width:7px;height:7px;border-radius:50%;
+      background:var(--paper);opacity:.85;
+    }
+    .flow li::after{
+      content:"";position:absolute;left:7px;top:18px;bottom:2px;
+      width:1px;background:var(--rule);
+    }
+    .flow li:last-child::after{display:none}
+    .flow li em{
+      display:block;font-family:"Cormorant Garamond",serif;
+      font-style:italic;font-size:1.02rem;color:var(--paper-dim);margin-top:3px;
+    }
+
+    /* ---------- QUOTE ---------- */
+    .quote{
+      margin:clamp(56px,9vw,104px) auto;
+      max-width:44rem;padding:0 24px;text-align:center;
+    }
+    .quote blockquote{
+      font-size:clamp(1.42rem,3.3vw,2.18rem);
+      font-weight:300;font-style:italic;line-height:1.46;
+      color:var(--paper);
+    }
+    .quote cite{
+      display:block;margin-top:26px;font-style:normal;
+      font-family:Montserrat,sans-serif;font-size:.64rem;
+      letter-spacing:.22em;text-transform:uppercase;color:var(--paper-dim);
+    }
+    .quote .mark{
+      display:block;width:28px;height:1px;background:var(--red);
+      margin:0 auto 30px;
+    }
+
+    /* ---------- SEE IT ---------- */
+    .seeit{
+      margin:clamp(40px,6vw,64px) auto 0;max-width:var(--measure);padding:0 24px;
+    }
+    .seeit a{
+      display:flex;align-items:baseline;gap:12px;
+      text-decoration:none;border-top:1px solid var(--rule);
+      padding:18px 0 0;transition:border-color .3s ease;
+    }
+    .seeit a:hover{border-top-color:rgba(236,233,224,.42)}
+    .seeit .k{
+      font-family:Montserrat,sans-serif;font-size:.62rem;letter-spacing:.22em;
+      text-transform:uppercase;color:var(--red);white-space:nowrap;
+    }
+    .seeit .v{font-size:1.06rem;color:var(--paper);opacity:.92}
+    .seeit .v::after{content:" →";opacity:.6}
+
+    /* ---------- CLOSING / CTA ---------- */
+    .closing{
+      padding:clamp(80px,12vw,150px) 0 0;
+      background:var(--ink-2);
+      margin-top:clamp(70px,10vw,130px);
+    }
+    .cta{padding:clamp(60px,9vw,110px) 0 clamp(80px,11vw,130px);background:var(--ink-2)}
+    .cta-head{max-width:var(--measure);margin:0 auto clamp(38px,6vw,56px);padding:0 24px}
+    .cta-head h2{
+      font-weight:300;font-size:clamp(1.9rem,4.4vw,2.9rem);
+      line-height:1.14;margin:14px 0 16px;
+    }
+    .cta-head p{color:rgba(236,233,224,.8)}
+    .cards{
+      max-width:1060px;margin:0 auto;padding:0 24px;
+      display:grid;grid-template-columns:repeat(2,1fr);gap:18px;
+    }
+    @media(max-width:760px){.cards{grid-template-columns:1fr}}
+    .card{
+      display:block;text-decoration:none;position:relative;
+      border:1px solid var(--rule);border-radius:3px;overflow:hidden;
+      transition:border-color .35s ease,transform .35s ease;
+    }
+    .card:hover{border-color:rgba(236,233,224,.38);transform:translateY(-2px)}
+    .card img{width:100%;height:188px;object-fit:cover;opacity:.88;transition:opacity .35s ease}
+    .card:hover img{opacity:1}
+    .card-body{padding:20px 22px 24px}
+    .card h3{font-weight:400;font-size:1.42rem;line-height:1.25;margin:10px 0 8px}
+    .card p{font-family:Inter,sans-serif;font-size:.82rem;line-height:1.6;color:var(--paper-dim)}
+    .card .go{
+      display:inline-block;margin-top:14px;
+      font-family:Montserrat,sans-serif;font-size:.62rem;
+      letter-spacing:.2em;text-transform:uppercase;color:var(--red);
+    }
+    .cta-foot{
+      max-width:var(--measure);margin:clamp(44px,7vw,68px) auto 0;
+      padding:0 24px;text-align:center;
+    }
+    .cta-foot p{color:rgba(236,233,224,.8);margin-bottom:24px}
+    .btn-red{
+      display:inline-block;background:var(--red);color:#fff;text-decoration:none;
+      font-family:Montserrat,sans-serif;font-size:.74rem;letter-spacing:.16em;
+      text-transform:uppercase;padding:16px 38px;border-radius:999px;
+      transition:filter .25s ease,transform .25s ease;
+    }
+    .btn-red:hover{filter:brightness(1.1);transform:translateY(-1px)}
+
+    /* ---------- FOOTER ---------- */
+    .s-foot{
+      border-top:1px solid var(--rule);background:var(--ink);
+      padding:44px 24px 54px;
+    }
+    .s-foot-in{
+      max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;
+      gap:22px 40px;align-items:baseline;justify-content:space-between;
+    }
+    .s-foot-name{font-size:1.2rem}
+    .s-foot-tag{font-family:Inter,sans-serif;font-size:.78rem;color:var(--paper-dim);margin-top:4px}
+    .s-foot-links{display:flex;flex-wrap:wrap;gap:20px}
+    .s-foot-links a{
+      font-family:Montserrat,sans-serif;font-size:.66rem;letter-spacing:.14em;
+      text-transform:uppercase;color:var(--paper);opacity:.72;text-decoration:none;
+    }
+    .s-foot-links a:hover{opacity:1}
+    .s-foot-copy{font-family:Inter,sans-serif;font-size:.72rem;color:var(--paper-dim)}
+
+    /* ---------- REVEAL ---------- */
+    .rv{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+    .rv.in{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .rv{opacity:1;transform:none;transition:none}
+      .hero-scroll span.line{animation:none}
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="s-nav" id="snav">
+  <a href="/" aria-label="Inaka Tours Japan — home"><img src="/images/logo.png" alt="Inaka Tours Japan" /></a>
+  <nav class="s-nav-links" aria-label="Primary">
+    <a href="/#tours" class="s-nav-hide">Tours</a>
+    <a href="/pearl-farm-experience-ise-shima/" class="s-nav-hide">Pearls</a>
+    <a href="/#about" class="s-nav-hide">About</a>
+    <a href="/#contact" class="s-nav-cta">Contact</a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-media">
+    <video
+      id="heroVideo"
+      poster="/images/ise-story-hero-poster.jpg"
+      autoplay muted loop playsinline preload="metadata"
+      aria-label="Evening light over the Pacific coast of Ise-Shima">
+      <source src="/images/ise-story-hero.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="hero-inner">
+    <span class="eyebrow">Ise-Shima, Mie — Japan</span>
+    <h1>The Circle of <span style="white-space:nowrap">Ise-Shima</span></h1>
+    <p class="hero-sub">Mountains, water, divers and pearls — and why they all belong to the same story.</p>
+    <div class="hero-scroll"><span class="line"></span> Read</div>
+  </div>
+</section>
+
+<!-- ============ OPENING ============ -->
+<section class="chapter" aria-label="Introduction">
+  <div class="wrap">
+    <p class="lead rv">In Ise-Shima, the culture, the history, the strange shape of the land and the people living on it all hold one another up. Almost nobody notices this during an ordinary day. And yet somewhere, quietly, everyone here recognises the connection.</p>
+    <p class="rv">What follows is an attempt to set it down — what is tied to what, and why a place that at first glance has nothing in particular about it is called the spiritual home of the Japanese, and draws so many of them back.</p>
+  </div>
+
+  <figure class="rv">
+    <div class="bleed">
+      <img src="/images/ise-story-town-lanterns.jpg" width="1700" height="957"
+           alt="Paper lanterns strung above a stone-paved street of wooden shopfronts in Ise at dusk" loading="lazy" decoding="async" />
+    </div>
+    <figcaption>Evening on the old street near the shrine. Most of what holds this region together is not announced anywhere.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ I — THE SHRINE ============ -->
+<section class="chapter" id="shrine">
+  <div class="wrap">
+    <div class="chapter-head rv">
+      <span class="eyebrow chapter-num">Chapter One</span>
+      <h2>The shrine at the centre</h2>
+    </div>
+    <p class="rv drop">At the centre of everything that connects in this region stands Jingu — the Shrine of Ise.</p>
+    <p class="rv">Of the roughly 80,000 shrines in Japan, Jingu is spoken of as one apart. The name is not a single building. It covers 125 shrines altogether: the Naiku and the Geku that most people mean when they say <em>Ise Jingu</em>, and a great many more beyond them.</p>
+    <p class="rv">Beyond the halls, Jingu holds something like 5,500 hectares of forest, along with sacred rice fields and the places where salt is made. That is a quarter of the city of Ise — about the size of Tokyo's Setagaya ward.</p>
+    <p class="rv">And it is the forest, more than the buildings, that ties this shrine to everything around it.</p>
+  </div>
+
+  <figure class="rv">
+    <div class="bleed">
+      <img src="/images/ise-story-rice-river.jpg" width="1700" height="957"
+           alt="Rice paddies and a small river running out towards low green mountains in Ise-Shima" loading="lazy" decoding="async" />
+    </div>
+    <figcaption>Rice, water and the hills behind them. The shrine's land includes fields like these.</figcaption>
+  </figure>
+
+  <div class="seeit rv">
+    <a href="/#tours">
+      <span class="k">See it</span>
+      <span class="v">Walk the Naiku and its forest with a local guide</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ II — WATER ============ -->
+<section class="chapter" id="water">
+  <div class="wrap">
+    <div class="chapter-head rv">
+      <span class="eyebrow chapter-num">Chapter Two</span>
+      <h2>Where the water goes</h2>
+    </div>
+    <p class="rv">Rain falls on those mountains. The forest takes it in, and so does the deep, nutrient-rich soil beneath it.</p>
+    <p class="rv">What runs back out feeds the Miyagawa, the Isuzugawa and the smaller rivers of Ise-Shima — water carrying the nourishment of the forest floor with it. Those rivers empty into Ise Bay and Ago Bay, and the bays hold what arrives.</p>
+    <p class="rv">From there it moves out again, into the sea that surrounds the peninsula. And offshore runs the Kuroshio, a warm current rising from the south. Where that warm current meets this nutrient-heavy water, plankton multiply — and where there are plankton in abundance, there is everything that feeds on them.</p>
+    <p class="rv">That is where the richness of this coast comes from. Not from the sea alone. From a forest, several days of rain, and a long way downhill.</p>
+  </div>
+
+  <figure class="rv">
+    <div class="bleed vframe">
+      <video poster="/images/ise-story-river-poster.jpg" muted loop playsinline preload="none"
+             data-lazyvid aria-label="Sunrise over a mountain and river in Ise-Shima">
+        <source src="/images/ise-story-river.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <figcaption>First light on the mountain, and the river carrying what the forest let go.</figcaption>
+  </figure>
+
+  <div class="flow rv" aria-label="How water moves through Ise-Shima">
+    <ol>
+      <li>The forest of Jingu<em>rain, and soil deep enough to hold it</em></li>
+      <li>The Miyagawa, the Isuzugawa and the small rivers<em>carrying the nutrients downhill</em></li>
+      <li>Ise Bay and Ago Bay<em>where the water is held, not lost</em></li>
+      <li>The open sea around the peninsula<em>and out to the Kuroshio</em></li>
+      <li>Plankton, and everything that eats them<em>the reason this coast is worth fishing</em></li>
+    </ol>
+  </div>
+
+  <figure class="rv">
+    <div class="bleed">
+      <img src="/images/ise-story-river-sunrise.jpg" width="1900" height="816"
+           alt="Dawn sky over a river mouth and mountain ridge in Ise-Shima, Japan" loading="lazy" decoding="async" />
+    </div>
+  </figure>
+</section>
+
+<!-- ============ III — WHY HERE ============ -->
+<section class="chapter" id="why-here">
+  <div class="wrap">
+    <div class="chapter-head rv">
+      <span class="eyebrow chapter-num">Chapter Three</span>
+      <h2>Why here</h2>
+    </div>
+    <p class="rv">Do you know why Ise was chosen as the place to put Jingu?</p>
+    <p class="rv">The Naiku — Kotai Jingu, the shrine at the heart of it — enshrines Amaterasu-Omikami. She is the deity of the sun, and at the same time the ancestral deity of the imperial line, and the great ancestral deity of the Japanese people.</p>
+    <p class="rv">Yamatohime-no-Mikoto, daughter of the eleventh emperor, Suinin, set out to find the place where Amaterasu should be enshrined. She travelled through Nara, Mie, Shiga and elsewhere, looking. And when she came to Ise, Amaterasu is said to have told her:</p>
+  </div>
+
+  <div class="quote rv">
+    <span class="mark"></span>
+    <blockquote>“This land of Ise, of the divine wind, is a land where the waves come in from the distant eternal world, fold upon fold, and return. It is a secluded land, close to the capital, and a beautiful one. Here I wish to stay.”</blockquote>
+    <cite>Amaterasu-Omikami, to Yamatohime-no-Mikoto</cite>
+  </div>
+
+  <figure class="rv">
+    <div class="bleed">
+      <img src="/images/ise-story-coast-sunset.jpg" width="1900" height="816"
+           alt="Waves coming in to the Ise-Shima coast at sunset" loading="lazy" decoding="async" />
+    </div>
+    <figcaption>“Where the waves come in from the distant eternal world, fold upon fold, and return.”</figcaption>
+  </figure>
+
+  <div class="wrap">
+    <p class="rv">And so Jingu was placed here: to enshrine Amaterasu-Omikami, and to stand as the place where peace and flourishing are prayed for on behalf of this country.</p>
+  </div>
+</section>
+
+<!-- ============ IV — THE COAST ============ -->
+<section class="chapter" id="coast">
+  <div class="wrap">
+    <div class="chapter-head rv">
+      <span class="eyebrow chapter-num">Chapter Four</span>
+      <h2>The drowned valleys</h2>
+    </div>
+    <p class="rv">The second thing that makes this place what it is, is the shape of its coastline — what is called a ria coast.</p>
+    <p class="rv">At the end of the ice age the glaciers melted and the sea rose. The water came up into the valleys lying between the mountains, and stayed. What was left is this: a coast of deep, narrow, branching inlets, mountains running straight down into saltwater.</p>
+    <p class="rv">That shape does real work. The nutrient-rich water the rivers bring down cannot easily escape back out to open sea — the bays are folded too deeply for that. And because the water near the shore stays relatively shallow, sunlight reaches all the way to the bottom. Seaweed grows thickly in that light, and with it everything this coast is known for.</p>
+  </div>
+
+  <figure class="rv">
+    <div class="bleed">
+      <img src="/images/ise-story-ago-bay.jpg" width="1900" height="816"
+           alt="Ago Bay from Yokoyama Observatory — dozens of forested islands set in calm blue inlets" loading="lazy" decoding="async" />
+    </div>
+    <figcaption>Ago Bay from above. Every one of those inlets was a valley before the sea came up into it.</figcaption>
+  </figure>
+
+  <figure class="rv">
+    <div class="bleed vframe">
+      <video poster="/images/ise-story-channel-poster.jpg" muted loop playsinline preload="none"
+             data-lazyvid aria-label="A small fishing boat passing through a narrow rock channel on the Ise-Shima coast">
+        <source src="/images/ise-story-channel.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <figcaption>A working boat threading one of the narrow channels this coastline is full of.</figcaption>
+  </figure>
+
+  <div class="seeit rv">
+    <a href="/#tours">
+      <span class="k">See it</span>
+      <span class="v">Yokoyama Observatory, and the bay from the water</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ V — THE DIVERS ============ -->
+<section class="chapter" id="ama">
+  <div class="wrap">
+    <div class="chapter-head rv">
+      <span class="eyebrow chapter-num">Chapter Five</span>
+      <h2>The divers</h2>
+    </div>
+    <p class="rv">An <em>ama</em> is a diver who takes what the sea gives without any breathing equipment at all — no tank, no air line. One breath, and down.</p>
+    <p class="rv">Ise-Shima, and Toba and Shima in particular, holds the largest ama culture in Japan.</p>
+    <p class="rv">It is not hard to see why it took root here rather than somewhere else. The water close to shore is shallow enough to free-dive. The broken, complicated coast is full of what is worth diving for. The place and the practice fit each other so well that the culture became inseparable from the region.</p>
+    <p class="rv">And in return for that, what the divers bring up is offered to Jingu.</p>
+  </div>
+
+  <figure class="rv">
+    <div class="pair">
+      <img src="/images/ise-story-ama-diver.jpg" width="800" height="1200"
+           alt="An ama diver on a pebble beach, checking her float and net before entering the sea" loading="lazy" decoding="async" />
+      <img src="/images/ise-story-seaweed.jpg" width="1000" height="1501"
+           alt="Hands in gloves sorting freshly harvested seaweed from a red net on a quayside" loading="lazy" decoding="async" />
+    </div>
+    <figcaption>Before the dive, and what comes back. Both of these are ordinary working mornings here.</figcaption>
+  </figure>
+
+  <figure class="rv">
+    <div class="bleed">
+      <img src="/images/ise-story-ama-sea.jpg" width="1700" height="957"
+           alt="An ama diver at the surface among shallow rocks on the Ise-Shima coast" loading="lazy" decoding="async" />
+    </div>
+    <figcaption>Shallow, rocky, sunlit — the exact water a free-diver can work.</figcaption>
+  </figure>
+
+  <figure class="rv vportrait">
+    <video poster="/images/ise-story-sea-poster.jpg" muted loop playsinline preload="none"
+           data-lazyvid aria-label="Fish moving through clear shallow green water in Ise-Shima">
+      <source src="/images/ise-story-sea.mp4" type="video/mp4" />
+    </video>
+    <figcaption style="padding:0;max-width:none;">Sunlight all the way to the bottom. This is what the shape of the coast produces.</figcaption>
+  </figure>
+
+  <div class="seeit rv">
+    <a href="/#tours">
+      <span class="k">See it</span>
+      <span class="v">Ama diver culture, and the seafood that comes with it</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ VI — THE PEARL ============ -->
+<section class="chapter" id="pearl">
+  <div class="wrap">
+    <div class="chapter-head rv">
+      <span class="eyebrow chapter-num">Chapter Six</span>
+      <h2>The pearl</h2>
+    </div>
+    <p class="rv">Ise-Shima — Toba and Shima — is where pearl cultivation began. The first cultured pearl in the world was produced here.</p>
+    <p class="rv">So why here?</p>
+    <p class="rv">Partly the bays themselves: each one offering the conditions a pearl farm needs, and shelter from the waves that would otherwise destroy the work.</p>
+    <p class="rv">Partly Ago Bay in particular, where the folded ria coastline makes the water unusually rich in nutrients. A pearl farmer here told us that this is one of the things you simply cannot do without.</p>
+    <p class="rv">And partly the divers. In the years when pearl cultivation was still being worked out, it was the ama who brought up the akoya oysters it was being worked out on. Once farming was under way, it was the ama again — the ones with the skill to work on the seabed on a single breath — who cleaned the shells and set them down in the water. The pearl that made this region known would not have happened without them.</p>
+  </div>
+
+  <figure class="rv">
+    <div class="bleed">
+      <img src="/images/ise-story-pearl-hand.jpg" width="1700" height="957"
+           alt="Three freshly harvested akoya pearls resting on an open palm" loading="lazy" decoding="async" />
+    </div>
+    <figcaption>Out of the shell, still wet. The whole chain — forest, river, bay, diver — ends up here.</figcaption>
+  </figure>
+
+  <div class="seeit rv">
+    <a href="/pearl-farm-experience-ise-shima/">
+      <span class="k">See it</span>
+      <span class="v">Harvest your own pearl at a working family farm</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="closing" id="closing">
+  <div class="wrap">
+    <div class="chapter-head rv">
+      <span class="eyebrow chapter-num">In closing</span>
+      <h2>The circle</h2>
+    </div>
+    <p class="lead rv">Landscape, culture and history, each holding up the next — and each one shown respect and gratitude in return. That is the cycle this region runs on, and not one part of it can be removed.</p>
+    <p class="rv">At the centre of that cycle stands Jingu, and in Jingu is Amaterasu-Omikami, the great ancestral deity of the Japanese people. Perhaps that is why this respect, and this gratitude, are set so deeply into the Japanese heart.</p>
+    <p class="rv">And perhaps that is where the thing people say about Japanese travellers all over the world — that they are courteous, that their manners are good — quietly begins.</p>
+  </div>
+
+  <figure class="rv" style="margin-bottom:0">
+    <div class="bleed">
+      <img src="/images/ise-story-yokoyama-dusk.jpg" width="1900" height="816"
+           alt="A single visitor at the rail of Yokoyama Observatory looking out over Ago Bay at dusk" loading="lazy" decoding="async" />
+    </div>
+  </figure>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" aria-label="Experiences">
+  <div class="cta-head">
+    <span class="eyebrow rv">Come and stand in it</span>
+    <h2 class="rv">Every part of this circle is somewhere you can go</h2>
+    <p class="rv">We run small private tours in Ise-Shima in English — just your own group, in our car, at your own pace. These are the parts of the story you can actually put your hands on.</p>
+  </div>
+
+  <div class="cards">
+    <a class="card rv" href="/#tours">
+      <img src="/images/ise-story-rice-river.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="card-body">
+        <span class="eyebrow">The centre</span>
+        <h3>Ise Jingu and its forest</h3>
+        <p>Walk the Naiku and the woods around it, and hear why this place is where the whole thing starts.</p>
+        <span class="go">Ise-Shima Tour</span>
+      </div>
+    </a>
+
+    <a class="card rv" href="/#tours">
+      <img src="/images/ise-story-ago-bay-detail.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="card-body">
+        <span class="eyebrow">The coastline</span>
+        <h3>Ago Bay from above, and from the water</h3>
+        <p>Yokoyama Observatory for the whole drowned-valley coast at once — and a private cruise out among the inlets.</p>
+        <span class="go">Ise-Shima Tour</span>
+      </div>
+    </a>
+
+    <a class="card rv" href="/#tours">
+      <img src="/images/ise-story-ama-sea.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="card-body">
+        <span class="eyebrow">The divers</span>
+        <h3>Ama culture and local seafood</h3>
+        <p>The coast the divers work, the villages they come from, and what gets eaten at the end of it.</p>
+        <span class="go">Ise-Shima Tour</span>
+      </div>
+    </a>
+
+    <a class="card rv" href="/pearl-farm-experience-ise-shima/">
+      <img src="/images/ise-story-pearl-hand.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="card-body">
+        <span class="eyebrow">The pearl</span>
+        <h3>A working akoya pearl farm</h3>
+        <p>Open an oyster and take out your own pearl on the bay where cultured pearls were invented — or make it into something you'll wear.</p>
+        <span class="go">Pearl experiences</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="cta-foot">
+    <p class="rv">Tell us what you'd like to see, and we'll build the day around it.</p>
+    <a class="btn-red rv" href="/#contact">Get in touch</a>
+  </div>
+</section>
+
+<footer class="s-foot">
+  <div class="s-foot-in">
+    <div>
+      <div class="s-foot-name">Inaka Tours Japan</div>
+      <div class="s-foot-tag">Private tours in Ise-Shima, guided by a local</div>
+    </div>
+    <nav class="s-foot-links" aria-label="Footer">
+      <a href="/#tours">Tours</a>
+      <a href="/pearl-farm-experience-ise-shima/">Pearls</a>
+      <a href="/#guide">Mobile Guide</a>
+      <a href="/#contact">Contact</a>
+      <a href="https://guide.inakatour.com/legal" target="_blank" rel="noopener">特定商取引法に基づく表記</a>
+    </nav>
+    <div class="s-foot-copy">© <span id="footer-year">2026</span> Inaka Tours Japan</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var y = document.getElementById('footer-year');
+  if (y) y.textContent = new Date().getFullYear();
+
+  var reduce = window.matchMedia &&
+               window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- sticky nav ---- */
+  var nav = document.getElementById('snav');
+  function onScroll() {
+    if (!nav) return;
+    if (window.scrollY > 60) nav.classList.add('is-stuck');
+    else nav.classList.remove('is-stuck');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---- reveal on scroll ---- */
+  var rv = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+  if (reduce || !('IntersectionObserver' in window)) {
+    rv.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    rv.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---- lazy, self-pausing videos ----
+     Measured from the element's own box rather than an observer, because a
+     video inside a collapsed or not-yet-laid-out container reports no
+     intersection at all. */
+  var vids = Array.prototype.slice.call(document.querySelectorAll('video[data-lazyvid]'));
+  var hero = document.getElementById('heroVideo');
+  if (hero) vids.push(hero);
+
+  function visible(el) {
+    var r = el.getBoundingClientRect();
+    return r.height > 10 &&
+           r.bottom > -220 &&
+           r.top < (window.innerHeight || 0) + 220;
+  }
+
+  function update() {
+    vids.forEach(function (v) {
+      if (visible(v)) {
+        if (v.preload === 'none') { v.preload = 'auto'; v.load(); }
+        if (v.paused && !reduce) {
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+      } else if (!v.paused) {
+        v.pause();
+      }
+    });
+  }
+
+  var queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(function () { queued = false; update(); });
+  }
+
+  if (!reduce) {
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    window.addEventListener('orientationchange', schedule, { passive: true });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) vids.forEach(function (v) { v.pause(); });
+      else schedule();
+    });
+    window.addEventListener('load', schedule);
+    setTimeout(update, 100);
+  }
+})();
+</script>
+
+</body>
+</html>
