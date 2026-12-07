@@ -407,6 +407,45 @@
     .s-foot-links a:hover{opacity:1}
     .s-foot-copy{font-family:Inter,sans-serif;font-size:.72rem;color:var(--paper-dim)}
 
+    /* ---------- LANGUAGE TOGGLE ---------- */
+    .lang-toggle{display:flex;align-items:center;gap:1px}
+    .lang-btn{
+      font-family:Montserrat,sans-serif;font-size:.6rem;font-weight:500;
+      letter-spacing:.12em;
+      color:var(--paper);background:none;border:0;cursor:pointer;
+      opacity:.45;padding:6px 7px;border-radius:3px;line-height:1;
+      transition:opacity .25s ease,background .25s ease;
+    }
+    .lang-btn:hover{opacity:.9}
+    .lang-btn.is-on{opacity:1;background:rgba(236,233,224,.13)}
+    @media(max-width:760px){
+      .lang-toggle{gap:0}
+      .lang-btn{font-size:.54rem;letter-spacing:.04em;padding:5px 4px}
+    }
+
+    /* ---------- 日本語表示のときだけ和文に合う組みにする ---------- */
+    html[data-lang="jp"] body{
+      /* 和文書体を先に置く。数字も和文側から出したほうが本文に馴染む */
+      font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Cormorant Garamond",serif;
+      font-size:1.05rem;line-height:1.95;
+    }
+    html[data-lang="jp"] h1{letter-spacing:.02em}
+    html[data-lang="jp"] .eyebrow,
+    html[data-lang="jp"] .cat-h,
+    html[data-lang="jp"] .s-nav-links a,
+    html[data-lang="jp"] .s-foot-links a,
+    html[data-lang="jp"] .place-book,
+    html[data-lang="jp"] .btn-red,
+    html[data-lang="jp"] .go{
+      font-family:Montserrat,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+      letter-spacing:.08em;
+    }
+    html[data-lang="jp"] .card p,
+    html[data-lang="jp"] .place-where,
+    html[data-lang="jp"] .s-foot-tag{
+      font-family:Inter,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    }
+
     /* ---------- REVEAL ---------- */
     .rv{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
     .rv.in{opacity:1;transform:none}
@@ -423,8 +462,15 @@
 <header class="s-nav" id="snav">
   <a href="/" aria-label="Inaka Tours Japan — home"><img src="/images/logo.png" alt="Inaka Tours Japan" /></a>
   <nav class="s-nav-links" aria-label="Primary">
-    <a href="/#tours">Tours</a>
-    <a href="/#contact" class="s-nav-cta">Contact</a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" class="lang-btn is-on" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="jp">JP</button>
+      <button type="button" class="lang-btn" data-lang="fr">FR</button>
+      <button type="button" class="lang-btn" data-lang="de">DE</button>
+      <button type="button" class="lang-btn" data-lang="es">ES</button>
+    </div>
+    <a href="/#tours" class="s-nav-hide" data-t="n1">Tours</a>
+    <a href="/#contact" class="s-nav-cta" data-t="n2">Contact</a>
   </nav>
 </header>
 
@@ -440,18 +486,18 @@
     </video>
   </div>
   <div class="hero-inner">
-    <span class="eyebrow">Ise-Shima, Mie — Japan</span>
-    <h1>The Cycle of <span style="white-space:nowrap">Ise-Shima</span></h1>
-    <p class="hero-sub">Mountains, water, divers and pearls — and why they all belong to the same story.</p>
-    <div class="hero-scroll"><span class="line"></span> Read</div>
+    <span class="eyebrow" data-t="h1">Ise-Shima, Mie — Japan</span>
+    <h1 data-t="h2">The Cycle of <span style="white-space:nowrap">Ise-Shima</span></h1>
+    <p class="hero-sub" data-t="h3">Mountains, water, divers and pearls — and why they all belong to the same story.</p>
+    <div class="hero-scroll"><span class="line"></span> <span data-t="h4">Read</span></div>
   </div>
 </section>
 
 <!-- ============ OPENING ============ -->
 <section class="chapter" aria-label="Introduction">
   <div class="wrap">
-    <p class="lead rv">In Ise-Shima, the culture, the history, the strange shape of the land and the people living on it all hold one another up. Almost nobody notices this during an ordinary day. And yet somewhere, quietly, everyone here recognises the connection.</p>
-    <p class="rv">What follows is an attempt to set it down — what is tied to what, and why a place that at first glance has nothing in particular about it is called the spiritual home of the Japanese, and draws so many of them back.</p>
+    <p class="lead rv" data-t="o1">In Ise-Shima, the culture, the history, the strange shape of the land and the people living on it all hold one another up. Almost nobody notices this during an ordinary day. And yet somewhere, quietly, everyone here recognises the connection.</p>
+    <p class="rv" data-t="o2">What follows is an attempt to set it down — what is tied to what, and why a place that at first glance has nothing in particular about it is called the spiritual home of the Japanese, and draws so many of them back.</p>
   </div>
 
   <figure class="rv">
@@ -466,13 +512,13 @@
 <section class="chapter" id="shrine">
   <div class="wrap">
     <div class="chapter-head rv">
-      <span class="eyebrow chapter-num">Chapter One</span>
-      <h2>The shrine at the centre</h2>
+      <span class="eyebrow chapter-num" data-t="c1n">Chapter One</span>
+      <h2 data-t="c1h">The shrine at the centre</h2>
     </div>
-    <p class="rv">At the centre of everything that connects in this region stands Jingu — the Shrine of Ise.</p>
-    <p class="rv">Of the roughly 80,000 shrines in Japan, Jingu is spoken of as one apart. The name is not a single building. It covers 125 shrines altogether: the Naiku and the Geku that most people mean when they say <em>Ise Jingu</em>, and a great many more beyond them.</p>
-    <p class="rv">Beyond the halls, Jingu holds something like 5,500 hectares of forest, along with sacred rice fields and the places where salt is made. That is a quarter of the city of Ise — about the size of Tokyo's Setagaya ward.</p>
-    <p class="rv">And it is the forest, more than the buildings, that ties this shrine to everything around it.</p>
+    <p class="rv" data-t="c1p1">At the centre of everything that connects in this region stands Jingu — the Shrine of Ise.</p>
+    <p class="rv" data-t="c1p2">Of the roughly 80,000 shrines in Japan, Jingu is spoken of as one apart. The name is not a single building. It covers 125 shrines altogether: the Naiku and the Geku that most people mean when they say <em>Ise Jingu</em>, and a great many more beyond them.</p>
+    <p class="rv" data-t="c1p3">Beyond the halls, Jingu holds something like 5,500 hectares of forest, along with sacred rice fields and the places where salt is made. That is a quarter of the city of Ise — about the size of Tokyo's Setagaya ward.</p>
+    <p class="rv" data-t="c1p4">And it is the forest, more than the buildings, that ties this shrine to everything around it.</p>
   </div>
 
   <figure class="rv">
@@ -487,13 +533,13 @@
 <section class="chapter" id="water">
   <div class="wrap">
     <div class="chapter-head rv">
-      <span class="eyebrow chapter-num">Chapter Two</span>
-      <h2>Where the water goes</h2>
+      <span class="eyebrow chapter-num" data-t="c2n">Chapter Two</span>
+      <h2 data-t="c2h">Where the water goes</h2>
     </div>
-    <p class="rv">Rain falls on those mountains. The forest takes it in, and so does the deep, nutrient-rich soil beneath it.</p>
-    <p class="rv">What runs back out feeds the Miyagawa, the Isuzugawa and the smaller rivers of Ise-Shima — water carrying the nourishment of the forest floor with it. Those rivers empty into Ise Bay and Ago Bay, and the bays hold what arrives.</p>
-    <p class="rv">From there it moves out again, into the sea that surrounds the peninsula. And offshore runs the Kuroshio, a warm current rising from the south. Where that warm current meets this nutrient-heavy water, plankton multiply — and where there are plankton in abundance, there is everything that feeds on them.</p>
-    <p class="rv">That is where the richness of this coast comes from. Not from the sea alone. From a forest, several days of rain, and a long way downhill.</p>
+    <p class="rv" data-t="c2p1">Rain falls on those mountains. The forest takes it in, and so does the deep, nutrient-rich soil beneath it.</p>
+    <p class="rv" data-t="c2p2">What runs back out feeds the Miyagawa, the Isuzugawa and the smaller rivers of Ise-Shima — water carrying the nourishment of the forest floor with it. Those rivers empty into Ise Bay and Ago Bay, and the bays hold what arrives.</p>
+    <p class="rv" data-t="c2p3">From there it moves out again, into the sea that surrounds the peninsula. And offshore runs the Kuroshio, a warm current rising from the south. Where that warm current meets this nutrient-heavy water, plankton multiply — and where there are plankton in abundance, there is everything that feeds on them.</p>
+    <p class="rv" data-t="c2p4">That is where the richness of this coast comes from. Not from the sea alone. From a forest, several days of rain, and a long way downhill.</p>
   </div>
 
   <figure class="rv">
@@ -518,18 +564,18 @@
 <section class="chapter" id="why-here">
   <div class="wrap">
     <div class="chapter-head rv">
-      <span class="eyebrow chapter-num">Chapter Three</span>
-      <h2>Why here</h2>
+      <span class="eyebrow chapter-num" data-t="c3n">Chapter Three</span>
+      <h2 data-t="c3h">Why here</h2>
     </div>
-    <p class="rv">Do you know why Ise was chosen as the place to put Jingu?</p>
-    <p class="rv">The Naiku — Kotai Jingu, the shrine at the heart of it — enshrines Amaterasu-Omikami. She is the deity of the sun, and at the same time the ancestral deity of the imperial line, and the great ancestral deity of the Japanese people.</p>
-    <p class="rv">Yamatohime-no-Mikoto, daughter of the eleventh emperor, Suinin, set out to find the place where Amaterasu should be enshrined. She travelled through Nara, Mie, Shiga and elsewhere, looking. And when she came to Ise, Amaterasu is said to have told her:</p>
+    <p class="rv" data-t="c3p1">Do you know why Ise was chosen as the place to put Jingu?</p>
+    <p class="rv" data-t="c3p2">The Naiku — Kotai Jingu, the shrine at the heart of it — enshrines Amaterasu-Omikami. She is the deity of the sun, and at the same time the ancestral deity of the imperial line, and the great ancestral deity of the Japanese people.</p>
+    <p class="rv" data-t="c3p3">Yamatohime-no-Mikoto, daughter of the eleventh emperor, Suinin, set out to find the place where Amaterasu should be enshrined. She travelled through Nara, Mie, Shiga and elsewhere, looking. And when she came to Ise, Amaterasu is said to have told her:</p>
   </div>
 
   <div class="quote rv">
     <span class="mark"></span>
-    <blockquote>“This land of Ise, of the divine wind, is a land where the waves come in from the distant eternal world, fold upon fold, and return. It is a secluded land, close to the capital, and a beautiful one. Here I wish to stay.”</blockquote>
-    <cite>Amaterasu-Omikami, to Yamatohime-no-Mikoto</cite>
+    <blockquote data-t="c3q">“This land of Ise, of the divine wind, is a land where the waves come in from the distant eternal world, fold upon fold, and return. It is a secluded land, close to the capital, and a beautiful one. Here I wish to stay.”</blockquote>
+    <cite data-t="c3c">Amaterasu-Omikami, to Yamatohime-no-Mikoto</cite>
   </div>
 
   <figure class="rv">
@@ -540,7 +586,7 @@
   </figure>
 
   <div class="wrap">
-    <p class="rv">And so Jingu was placed here: to enshrine Amaterasu-Omikami, and to stand as the place where peace and flourishing are prayed for on behalf of this country.</p>
+    <p class="rv" data-t="c3p4">And so Jingu was placed here: to enshrine Amaterasu-Omikami, and to stand as the place where peace and flourishing are prayed for on behalf of this country.</p>
   </div>
 </section>
 
@@ -548,12 +594,12 @@
 <section class="chapter" id="coast">
   <div class="wrap">
     <div class="chapter-head rv">
-      <span class="eyebrow chapter-num">Chapter Four</span>
-      <h2>The drowned valleys</h2>
+      <span class="eyebrow chapter-num" data-t="c4n">Chapter Four</span>
+      <h2 data-t="c4h">The drowned valleys</h2>
     </div>
-    <p class="rv">The second thing that makes this place what it is, is the shape of its coastline — what is called a ria coast.</p>
-    <p class="rv">At the end of the ice age the glaciers melted and the sea rose. The water came up into the valleys lying between the mountains, and stayed. What was left is this: a coast of deep, narrow, branching inlets, mountains running straight down into saltwater.</p>
-    <p class="rv">That shape does real work. The nutrient-rich water the rivers bring down cannot easily escape back out to open sea — the bays are folded too deeply for that. And because the water near the shore stays relatively shallow, sunlight reaches all the way to the bottom. Seaweed grows thickly in that light, and with it everything this coast is known for.</p>
+    <p class="rv" data-t="c4p1">The second thing that makes this place what it is, is the shape of its coastline — what is called a ria coast.</p>
+    <p class="rv" data-t="c4p2">At the end of the ice age the glaciers melted and the sea rose. The water came up into the valleys lying between the mountains, and stayed. What was left is this: a coast of deep, narrow, branching inlets, mountains running straight down into saltwater.</p>
+    <p class="rv" data-t="c4p3">That shape does real work. The nutrient-rich water the rivers bring down cannot easily escape back out to open sea — the bays are folded too deeply for that. And because the water near the shore stays relatively shallow, sunlight reaches all the way to the bottom. Seaweed grows thickly in that light, and with it everything this coast is known for.</p>
   </div>
 
   <figure class="rv">
@@ -577,13 +623,13 @@
 <section class="chapter" id="ama">
   <div class="wrap">
     <div class="chapter-head rv">
-      <span class="eyebrow chapter-num">Chapter Five</span>
-      <h2>The divers</h2>
+      <span class="eyebrow chapter-num" data-t="c5n">Chapter Five</span>
+      <h2 data-t="c5h">The divers</h2>
     </div>
-    <p class="rv">An <em>ama</em> is a diver who takes what the sea gives without any breathing equipment at all — no tank, no air line. One breath, and down.</p>
-    <p class="rv">Ise-Shima, and Toba and Shima in particular, holds the largest ama culture in Japan.</p>
-    <p class="rv">It is not hard to see why it took root here rather than somewhere else. The water close to shore is shallow enough to free-dive. The broken, complicated coast is full of what is worth diving for. The place and the practice fit each other so well that the culture became inseparable from the region.</p>
-    <p class="rv">And in return for that, what the divers bring up is offered to Jingu.</p>
+    <p class="rv" data-t="c5p1">An <em>ama</em> is a diver who takes what the sea gives without any breathing equipment at all — no tank, no air line. One breath, and down.</p>
+    <p class="rv" data-t="c5p2">Ise-Shima, and Toba and Shima in particular, holds the largest ama culture in Japan.</p>
+    <p class="rv" data-t="c5p3">It is not hard to see why it took root here rather than somewhere else. The water close to shore is shallow enough to free-dive. The broken, complicated coast is full of what is worth diving for. The place and the practice fit each other so well that the culture became inseparable from the region.</p>
+    <p class="rv" data-t="c5p4">And in return for that, what the divers bring up is offered to Jingu.</p>
   </div>
 
   <figure class="rv">
@@ -608,14 +654,14 @@
 <section class="chapter" id="pearl">
   <div class="wrap">
     <div class="chapter-head rv">
-      <span class="eyebrow chapter-num">Chapter Six</span>
-      <h2>The pearl</h2>
+      <span class="eyebrow chapter-num" data-t="c6n">Chapter Six</span>
+      <h2 data-t="c6h">The pearl</h2>
     </div>
-    <p class="rv">Ise-Shima — Toba and Shima — is where pearl cultivation began. The first cultured pearl in the world was produced here.</p>
-    <p class="rv">So why here?</p>
-    <p class="rv">Partly the bays themselves: each one offering the conditions a pearl farm needs, and shelter from the waves that would otherwise destroy the work.</p>
-    <p class="rv">Partly Ago Bay in particular, where the folded ria coastline makes the water unusually rich in nutrients. A pearl farmer here told us that this is one of the things you simply cannot do without.</p>
-    <p class="rv">And partly the divers. In the years when pearl cultivation was still being worked out, it was the ama who brought up the akoya oysters it was being worked out on. Once farming was under way, it was the ama again — the ones with the skill to work on the seabed on a single breath — who cleaned the shells and set them down in the water. The pearl that made this region known would not have happened without them.</p>
+    <p class="rv" data-t="c6p1">Ise-Shima — Toba and Shima — is where pearl cultivation began. The first cultured pearl in the world was produced here.</p>
+    <p class="rv" data-t="c6p2">So why here?</p>
+    <p class="rv" data-t="c6p3">Partly the bays themselves: each one offering the conditions a pearl farm needs, and shelter from the waves that would otherwise destroy the work.</p>
+    <p class="rv" data-t="c6p4">Partly Ago Bay in particular, where the folded ria coastline makes the water unusually rich in nutrients. A pearl farmer here told us that this is one of the things you simply cannot do without.</p>
+    <p class="rv" data-t="c6p5">And partly the divers. In the years when pearl cultivation was still being worked out, it was the ama who brought up the akoya oysters it was being worked out on. Once farming was under way, it was the ama again — the ones with the skill to work on the seabed on a single breath — who cleaned the shells and set them down in the water. The pearl that made this region known would not have happened without them.</p>
   </div>
 
   <figure class="rv">
@@ -630,12 +676,12 @@
 <section class="closing" id="closing">
   <div class="wrap">
     <div class="chapter-head rv">
-      <span class="eyebrow chapter-num">In closing</span>
-      <h2>The cycle</h2>
+      <span class="eyebrow chapter-num" data-t="clN">In closing</span>
+      <h2 data-t="clH">The cycle</h2>
     </div>
-    <p class="lead rv">Landscape, culture and history, each holding up the next — and each one shown respect and gratitude in return. That is the cycle this region runs on, and not one part of it can be removed.</p>
-    <p class="rv">At the centre of that cycle stands Jingu, and in Jingu is Amaterasu-Omikami, the great ancestral deity of the Japanese people. Perhaps that is why this respect, and this gratitude, are set so deeply into the Japanese heart.</p>
-    <p class="rv">And perhaps that is where the thing people say about Japanese travellers all over the world — that they are courteous, that their manners are good — quietly begins.</p>
+    <p class="lead rv" data-t="cl1">Landscape, culture and history, each holding up the next — and each one shown respect and gratitude in return. That is the cycle this region runs on, and not one part of it can be removed.</p>
+    <p class="rv" data-t="cl2">At the centre of that cycle stands Jingu, and in Jingu is Amaterasu-Omikami, the great ancestral deity of the Japanese people. Perhaps that is why this respect, and this gratitude, are set so deeply into the Japanese heart.</p>
+    <p class="rv" data-t="cl3">And perhaps that is where the thing people say about Japanese travellers all over the world — that they are courteous, that their manners are good — quietly begins.</p>
   </div>
 
   <figure class="rv" style="margin-bottom:0">
@@ -649,14 +695,14 @@
 <!-- ============ WHERE TO GO ============ -->
 <section class="cta" id="places" aria-label="Where to go in Ise-Shima">
   <div class="cta-head">
-    <span class="eyebrow rv">Come and stand in it</span>
-    <h2 class="rv">Every part of this cycle is somewhere you can go</h2>
-    <p class="rv">We run small private tours in Ise-Shima in English — just your own group, in our car, at your own pace. And when we point you to somewhere that is not ours, it is because you can genuinely feel Ise-Shima there.</p>
+    <span class="eyebrow rv" data-t="ct1">Come and stand in it</span>
+    <h2 class="rv" data-t="ct2">Every part of this cycle is somewhere you can go</h2>
+    <p class="rv" data-t="ct3">We run small private tours in Ise-Shima in English — just your own group, in our car, at your own pace. And when we point you to somewhere that is not ours, it is because you can genuinely feel Ise-Shima there.</p>
   </div>
 
   <!-- ---- stay ---- -->
   <div class="cat rv">
-    <h3 class="cat-h">Stay</h3>
+    <h3 class="cat-h" data-t="cat1">Stay</h3>
     <article class="place">
       <div class="place-card has-photo">
         <div class="place-photo">
@@ -665,17 +711,17 @@
                loading="lazy" decoding="async" />
         </div>
         <div class="place-text">
-          <span class="eyebrow">Shima — Kokufu</span>
+          <span class="eyebrow" data-t="ikE">Shima — Kokufu</span>
           <h3>iki</h3>
-          <div class="place-where">A private villa for one group a day</div>
+          <div class="place-where" data-t="ikW">A private villa for one group a day</div>
 
-          <p>The best place we know to feel the nature of Ise-Shima, the air moving through it, and the connection to the people who live here. One group a day and no more: a completely private house surrounded by trees, one minute from the sea, with a sauna, a bath and barbecue equipment.</p>
+          <p data-t="ik1">The best place we know to feel the nature of Ise-Shima, the air moving through it, and the connection to the people who live here. One group a day and no more: a completely private house surrounded by trees, one minute from the sea, with a sauna, a bath and barbecue equipment.</p>
 
-          <p>The beach a minute's walk away is a well-known surf break. Walk along it and there are cafés and surf shops, and the people you happen to meet in them are perhaps exactly what a connection with those who live here looks like. The sauna, and the trees standing around the house, let you feel the seasons of Ise-Shima National Park on your own skin.</p>
+          <p data-t="ik2">The beach a minute's walk away is a well-known surf break. Walk along it and there are cafés and surf shops, and the people you happen to meet in them are perhaps exactly what a connection with those who live here looks like. The sauna, and the trees standing around the house, let you feel the seasons of Ise-Shima National Park on your own skin.</p>
 
           <div class="place-acts">
             <a class="place-book" href="https://pastime-inc.com/iki"
-               data-place="iki" target="_blank" rel="noopener">See more</a>
+               data-place="iki" target="_blank" rel="noopener" data-t="ikB">See more</a>
           </div>
         </div>
       </div>
@@ -684,27 +730,27 @@
 
   <!-- ---- experiences ---- -->
   <div class="cat rv">
-    <h3 class="cat-h">Experiences &amp; activities</h3>
+    <h3 class="cat-h" data-t="cat2">Experiences &amp; activities</h3>
     <div class="cards">
       <a class="card" href="/#tours">
         <img src="/images/ise-story-ago-bay-detail.jpg" alt="" loading="lazy" decoding="async" />
         <div class="card-body">
-          <span class="eyebrow">The tour</span>
-          <h3>Ise-Shima tour</h3>
-          <p>Walk the Naiku and the woods around it, and see the whole drowned-valley coast at once from Yokoyama Observatory.</p>
-          <p class="card-note">Hotel pick-up and drop-off included.</p>
-          <span class="go">Ise-Shima Tour</span>
+          <span class="eyebrow" data-t="t1E">The tour</span>
+          <h3 data-t="t1H">Ise-Shima tour</h3>
+          <p data-t="t1P">Walk the Naiku and the woods around it, and see the whole drowned-valley coast at once from Yokoyama Observatory.</p>
+          <p class="card-note" data-t="tN">Hotel pick-up and drop-off included.</p>
+          <span class="go" data-t="t1G">Ise-Shima Tour</span>
         </div>
       </a>
 
       <a class="card" href="/pearl-farm-experience-ise-shima/">
         <img src="/images/ise-story-pearl-hand.jpg" alt="" loading="lazy" decoding="async" />
         <div class="card-body">
-          <span class="eyebrow">The pearl</span>
-          <h3>A working akoya pearl farm</h3>
-          <p>Open an oyster and take out your own pearl on the bay where cultured pearls were invented — or make it into something you'll wear.</p>
-          <p class="card-note">Hotel pick-up and drop-off included.</p>
-          <span class="go">Pearl experiences</span>
+          <span class="eyebrow" data-t="t2E">The pearl</span>
+          <h3 data-t="t2H">A working akoya pearl farm</h3>
+          <p data-t="t2P">Open an oyster and take out your own pearl on the bay where cultured pearls were invented — or make it into something you'll wear.</p>
+          <p class="card-note" data-t="tN">Hotel pick-up and drop-off included.</p>
+          <span class="go" data-t="t2G">Pearl experiences</span>
         </div>
       </a>
     </div>
@@ -712,25 +758,25 @@
 
   <!-- ---- mobile guide ---- -->
   <div class="cat rv">
-    <h3 class="cat-h">Mobile guide for this region</h3>
+    <h3 class="cat-h" data-t="cat3">Mobile guide for this region</h3>
     <article class="place">
       <div class="place-card">
-        <span class="eyebrow">Digital guide</span>
-        <h3>Mobile Guide Ise-Shima</h3>
-        <div class="place-where">47 places · 5 languages · yours to keep</div>
+        <span class="eyebrow" data-t="mgE">Digital guide</span>
+        <h3 data-t="mgH">Mobile Guide Ise-Shima</h3>
+        <div class="place-where" data-t="mgW">47 places · 5 languages · yours to keep</div>
 
-        <p>Most visitors see the shrine and move on. This one is for those who want to stay a little longer — the places we actually go, in your pocket.</p>
+        <p data-t="mgP">Most visitors see the shrine and move on. This one is for those who want to stay a little longer — the places we actually go, in your pocket.</p>
 
         <div class="place-acts">
-          <a class="place-book" href="/#guide">See what's inside</a>
+          <a class="place-book" href="/#guide" data-t="mgB">See what's inside</a>
         </div>
       </div>
     </article>
   </div>
 
   <div class="cta-foot">
-    <p class="rv">A custom tour is also possible, as a paid option on the Ise-Shima tour.</p>
-    <a class="btn-red rv" href="/#contact">Get in touch</a>
+    <p class="rv" data-t="cf1">A custom tour is also possible, as a paid option on the Ise-Shima tour.</p>
+    <a class="btn-red rv" href="/#contact" data-t="cf2">Get in touch</a>
   </div>
 </section>
 
@@ -738,13 +784,13 @@
   <div class="s-foot-in">
     <div>
       <div class="s-foot-name">Inaka Tours Japan</div>
-      <div class="s-foot-tag">Private tours in Ise-Shima, guided by a local</div>
+      <div class="s-foot-tag" data-t="fT">Private tours in Ise-Shima, guided by a local</div>
     </div>
     <nav class="s-foot-links" aria-label="Footer">
-      <a href="/#tours">Tours</a>
-      <a href="/pearl-farm-experience-ise-shima/">Pearls</a>
-      <a href="/#guide">Mobile Guide</a>
-      <a href="/#contact">Contact</a>
+      <a href="/#tours" data-t="n1">Tours</a>
+      <a href="/pearl-farm-experience-ise-shima/" data-t="fl2">Pearls</a>
+      <a href="/#guide" data-t="fl3">Mobile Guide</a>
+      <a href="/#contact" data-t="n2">Contact</a>
       <a href="https://guide.inakatour.com/legal" target="_blank" rel="noopener">特定商取引法に基づく表記</a>
     </nav>
     <div class="s-foot-copy">© <span id="footer-year">2026</span> Inaka Tours Japan</div>
@@ -829,6 +875,470 @@
     window.addEventListener('load', schedule);
     setTimeout(update, 100);
   }
+})();
+</script>
+
+<script>
+/* ============================================================
+   5言語切り替え（EN / JP / FR / DE / ES）
+   モバイルガイドと同じ考え方。HTMLに書いてある英語が原文で、
+   下の辞書がそれを置き換える。英語はDOMから読み取って保持するので
+   辞書に英語を書く必要はない。
+   ------------------------------------------------------------
+   文章を直すときは、英語はHTML本文を、他の4言語はこの辞書を直す。
+   キー（data-t の値）が両者を結んでいる。
+   ============================================================ */
+(function () {
+  var I18N = {
+
+    /* ---------------- 日本語 ---------------- */
+    jp: {
+      _title: "伊勢志摩の循環 — 神宮の森、リアス海岸、海女、そして真珠",
+      n1: "ツアー", n2: "お問い合わせ", fl2: "真珠", fl3: "モバイルガイド",
+
+      h1: "三重県 伊勢志摩 — 日本",
+      h2: "伊勢志摩の<span style='white-space:nowrap'>循環</span>",
+      h3: "山、水、海女、そして真珠。それらがひとつの物語である理由。",
+      h4: "読む",
+
+      o1: "伊勢志摩では、文化も、歴史も、この土地の不思議な地形も、そこに暮らす人々も、互いに支え合っています。普段の一日のなかで、それに気づく人はほとんどいません。それでも、ここに住む誰もが、その繋がりをどこかで静かに感じ取っています。",
+      o2: "これから書くのは、それを書き留める試みです。何が何と結びついているのか。そして、一見これといった特徴のないこの場所が、なぜ日本人の心のふるさとと呼ばれ、これほど多くの人を呼び戻すのか。",
+
+      c1n: "第一章",
+      c1h: "中心にある神宮",
+      c1p1: "この地域で結びつくすべてのものの中心に、神宮 — 伊勢の神宮があります。",
+      c1p2: "日本におよそ8万社ある神社のなかで、神宮は別格として語られます。この名は一つの建物を指すものではありません。<em>伊勢神宮</em>と言うとき多くの人が思い浮かべる内宮と外宮、そしてその先に広がる数多くの宮社をあわせた、125の宮社の総称です。",
+      c1p3: "社殿のほかに、神宮は約5,500ヘクタールの森と、神田、そして塩をつくる場所を有しています。これは伊勢市のおよそ四分の一 — 東京の世田谷区ほどの広さにあたります。",
+      c1p4: "そして、この神宮を周囲のすべてと結びつけているのは、建物よりもむしろ、その森なのです。",
+
+      c2n: "第二章",
+      c2h: "水の行方",
+      c2p1: "その山に雨が降ります。森がそれを受け止め、その下にある栄養豊かな深い土もまた、水を抱え込みます。",
+      c2p2: "そこから流れ出す水が、宮川や五十鈴川、そして伊勢志摩の小さな川々を満たします。森の土の養分を運びながら流れる水です。川は伊勢湾と英虞湾に注ぎ、湾はそれを受け止めます。",
+      c2p3: "そして水はふたたび外へ、半島を囲む海へと出ていきます。沖には黒潮 — 南から昇ってくる暖かい海流が流れています。その暖流と、栄養を多く含んだこの水が出会う場所で、プランクトンが増えます。プランクトンが豊富なところには、それを糧とするすべてがいます。",
+      c2p4: "この海の豊かさは、そこから来ています。海だけが生んだものではありません。ひとつの森と、幾日かの雨と、長い下り坂が生んだものです。",
+
+      c3n: "第三章",
+      c3h: "なぜこの地なのか",
+      c3p1: "神宮が伊勢に置かれた理由を、ご存じでしょうか。",
+      c3p2: "内宮 — その中心にある皇大神宮 — に祀られているのは天照大御神です。太陽の神であり、同時に皇室の御祖神であり、日本人の総氏神でもあります。",
+      c3p3: "第十一代垂仁天皇の皇女、倭姫命は、天照大御神を祀るべき地を探して旅に出ました。奈良、三重、滋賀などを巡り、探し続けました。そして伊勢に辿り着いたとき、天照大御神はこう告げたと伝えられています。",
+      c3q: "「是の神風の伊勢の国は、常世の浪の重浪帰する国なり。傍国の可怜し国なり。是の国に居らむと欲ふ。」",
+      c3c: "天照大御神より倭姫命へ",
+      c3p4: "こうして神宮はこの地に置かれました。天照大御神を祀り、この国の平安と繁栄を祈る場所として。",
+
+      c4n: "第四章",
+      c4h: "沈んだ谷",
+      c4p1: "この土地を形づくる二つめのものは、海岸線のかたち — リアス海岸と呼ばれるものです。",
+      c4p2: "氷河期の終わりに氷河が溶け、海面が上がりました。水は山と山のあいだの谷に入り込み、そのまま留まりました。残されたのがこの地形です。深く、細く、枝分かれした入り江の連なり。山がそのまま海へ落ち込む海岸です。",
+      c4p3: "このかたちは実際に働いています。川が運んでくる栄養豊かな水は、簡単には外海へ戻れません。湾が深く折りたたまれているからです。そして岸近くの水が比較的浅いため、陽の光が海底まで届きます。その光のなかで海藻が厚く育ち、この海岸が知られるすべてのものが、それとともに育ちます。",
+
+      c5n: "第五章",
+      c5h: "海女",
+      c5p1: "<em>海女</em>とは、呼吸の道具を一切使わずに海の恵みを採る潜水者のことです。タンクもエアホースもありません。ひと息で、潜ります。",
+      c5p2: "伊勢志摩、とりわけ鳥羽と志摩は、日本最大の海女文化を擁しています。",
+      c5p3: "なぜ他の場所ではなく、ここに根づいたのか。その理由を見るのは難しくありません。岸に近い海は素潜りができるほど浅い。入り組んだ複雑な海岸は、潜って採る価値のあるもので満ちている。場所と営みがあまりによく噛み合っていたために、その文化はこの地域と切り離せないものになりました。",
+      c5p4: "そしてその返礼として、海女が採ったものは神宮へ捧げられます。",
+
+      c6n: "第六章",
+      c6h: "真珠",
+      c6p1: "伊勢志摩 — 鳥羽と志摩は、真珠養殖が始まった場所です。世界で初めての養殖真珠が、ここで生まれました。",
+      c6p2: "では、なぜここだったのでしょうか。",
+      c6p3: "ひとつには、湾そのもの。真珠養殖に必要な条件を備え、作業を壊してしまう波から守られていること。",
+      c6p4: "ひとつには、とりわけ英虞湾。折り重なったリアス海岸が、水を並外れて栄養豊かにしています。ここで真珠を育てる方が、これはどうしても欠かせないもののひとつだと話してくれました。",
+      c6p5: "そしてひとつには、海女です。真珠養殖がまだ試行錯誤の只中にあった頃、その材料となるアコヤ貝を採ってきたのは海女でした。養殖が始まってからも、ひと息で海底で作業できる技術を持つ海女が、貝を掃除し、海に沈めました。この地域を知らしめた真珠は、彼女たちなしには生まれませんでした。",
+
+      clN: "おわりに",
+      clH: "循環",
+      cl1: "風景と、文化と、歴史が、それぞれ次を支えている。そしてそのひとつひとつに、敬意と感謝が返されている。それがこの地域を動かしている循環であり、どの一つも欠くことができません。",
+      cl2: "その循環の中心に神宮があり、神宮には日本人の総氏神である天照大御神がいます。この敬意と感謝が、これほど深く日本人の心に根づいているのは、おそらくそのためです。",
+      cl3: "そして世界中で日本人の旅行者について言われること — 礼儀正しい、マナーが良い — は、おそらく静かにそこから始まっています。",
+
+      ct1: "来て、そのなかに立つ",
+      ct2: "この循環のどの部分にも、実際に行くことができます",
+      ct3: "私たちは伊勢志摩で、英語による少人数の完全プライベートツアーを行っています。お客様のグループだけで、私たちの車で、お客様のペースで。そして自分たちのものではない場所をご紹介するときは、そこで本当に伊勢志摩を感じられるからです。",
+
+      cat1: "泊まる",
+      ikE: "志摩 — 国府",
+      ikW: "1日1組だけのプライベートヴィラ",
+      ik1: "伊勢志摩の自然、流れる空気、そしてここに暮らす人々とのつながりを感じるのに、私たちが知るかぎり最高の宿です。1日1組のみ。木々に囲まれた完全プライベートな一軒家で、海まで1分。サウナ、お風呂、バーベキュー設備が揃っています。",
+      ik2: "歩いて1分のビーチは、よく知られたサーフポイントです。浜沿いを歩けばカフェやサーフショップがあり、そこでの出会いは、まさにここに暮らす人々とのつながりと言えるかもしれません。サウナと、家を囲む木々が、伊勢志摩国立公園の四季を肌で感じさせてくれます。",
+      ikB: "詳しく見る",
+
+      cat2: "体験・アクティビティ",
+      t1E: "ツアー",
+      t1H: "伊勢志摩ツアー",
+      t1P: "内宮とその周りの森を歩き、横山展望台から沈んだ谷の海岸線をひと目で見渡します。",
+      tN: "ホテルへの送迎付き。",
+      t1G: "伊勢志摩ツアー",
+      t2E: "真珠",
+      t2H: "実際に稼働するアコヤ真珠の養殖場",
+      t2P: "養殖真珠が生まれた湾で、貝を開けて自分の真珠を取り出します。身につけられるものに仕立てることもできます。",
+      t2G: "真珠の体験",
+
+      cat3: "この地域のモバイルガイド",
+      mgE: "デジタルガイド",
+      mgH: "モバイルガイド 伊勢志摩",
+      mgW: "47か所 · 5言語 · ずっと使えます",
+      mgP: "多くの旅行者は神宮を見て、そのまま去っていきます。これは、もう少し長く留まりたい人のためのものです。私たちが実際に行く場所を、ポケットの中に。",
+      mgB: "中身を見る",
+
+      cf1: "伊勢志摩ツアーの有料オプションとして、カスタムツアーも承っています。",
+      cf2: "お問い合わせ",
+      fT: "地元ガイドが案内する伊勢志摩のプライベートツアー"
+    },
+
+    /* ---------------- Français ---------------- */
+    fr: {
+      _title: "Le Cycle d'Ise-Shima — un sanctuaire, une côte, ses plongeuses et ses perles",
+      n1: "Visites", n2: "Contact", fl2: "Perles", fl3: "Guide mobile",
+
+      h1: "Ise-Shima, Mie — Japon",
+      h2: "Le Cycle d'<span style='white-space:nowrap'>Ise-Shima</span>",
+      h3: "Les montagnes, l'eau, les plongeuses et les perles — et pourquoi tout cela forme une seule histoire.",
+      h4: "Lire",
+
+      o1: "À Ise-Shima, la culture, l'histoire, la forme étrange de la terre et les gens qui y vivent se soutiennent les uns les autres. Presque personne ne le remarque au fil d'une journée ordinaire. Et pourtant, quelque part, chacun ici reconnaît ce lien.",
+      o2: "Ce qui suit est une tentative de le mettre par écrit : ce qui est lié à quoi, et pourquoi un endroit qui, au premier regard, n'a rien de particulier est appelé le foyer spirituel des Japonais et en ramène tant d'entre eux.",
+
+      c1n: "Chapitre un",
+      c1h: "Le sanctuaire au centre",
+      c1p1: "Au centre de tout ce qui se relie dans cette région se tient le Jingu — le Sanctuaire d'Ise.",
+      c1p2: "Parmi les quelque 80 000 sanctuaires du Japon, on parle du Jingu comme d'un sanctuaire à part. Ce nom ne désigne pas un seul bâtiment. Il recouvre 125 sanctuaires au total : le Naiku et le Geku, auxquels la plupart des gens pensent en disant <em>Ise Jingu</em>, et bien d'autres au-delà.",
+      c1p3: "Au-delà des pavillons, le Jingu possède quelque 5 500 hectares de forêt, ainsi que des rizières sacrées et les lieux où l'on fabrique le sel. C'est un quart de la ville d'Ise — à peu près la taille de l'arrondissement de Setagaya, à Tokyo.",
+      c1p4: "Et c'est la forêt, plus que les bâtiments, qui relie ce sanctuaire à tout ce qui l'entoure.",
+
+      c2n: "Chapitre deux",
+      c2h: "Où va l'eau",
+      c2p1: "La pluie tombe sur ces montagnes. La forêt l'absorbe, et le sol profond et riche qui s'étend sous elle aussi.",
+      c2p2: "Ce qui en ressort alimente le Miyagawa, l'Isuzugawa et les rivières plus petites d'Ise-Shima — une eau qui emporte avec elle la richesse du sol forestier. Ces rivières se jettent dans la baie d'Ise et la baie d'Ago, et les baies retiennent ce qui leur arrive.",
+      c2p3: "De là, l'eau repart vers la mer qui entoure la péninsule. Et au large passe le Kuroshio, un courant chaud venu du sud. Là où ce courant chaud rencontre cette eau chargée de nutriments, le plancton se multiplie — et là où le plancton abonde se trouve tout ce qui s'en nourrit.",
+      c2p4: "C'est de là que vient la richesse de cette côte. Pas de la mer seule. D'une forêt, de quelques jours de pluie, et d'une longue descente.",
+
+      c3n: "Chapitre trois",
+      c3h: "Pourquoi ici",
+      c3p1: "Savez-vous pourquoi Ise a été choisie pour accueillir le Jingu ?",
+      c3p2: "Le Naiku — Kotai Jingu, le sanctuaire qui en est le cœur — abrite Amaterasu-Omikami. Elle est la divinité du soleil, et en même temps la divinité ancestrale de la lignée impériale et la grande divinité ancestrale du peuple japonais.",
+      c3p3: "Yamatohime-no-Mikoto, fille du onzième empereur, Suinin, partit à la recherche du lieu où Amaterasu devait être vénérée. Elle traversa Nara, Mie, Shiga et d'autres contrées, cherchant. Et lorsqu'elle arriva à Ise, Amaterasu lui aurait dit :",
+      c3q: "« Ce pays d'Ise, du vent divin, est un pays où les vagues du lointain monde éternel viennent, vague après vague, puis s'en retournent. C'est un pays retiré, proche de la capitale, et un beau pays. C'est ici que je souhaite demeurer. »",
+      c3c: "Amaterasu-Omikami, à Yamatohime-no-Mikoto",
+      c3p4: "Et c'est ainsi que le Jingu fut placé ici : pour y vénérer Amaterasu-Omikami, et pour être le lieu où l'on prie pour la paix et la prospérité de ce pays.",
+
+      c4n: "Chapitre quatre",
+      c4h: "Les vallées englouties",
+      c4p1: "La deuxième chose qui fait ce lieu, c'est la forme de son littoral — ce qu'on appelle une côte à rias.",
+      c4p2: "À la fin de l'ère glaciaire, les glaciers ont fondu et la mer est montée. L'eau est remontée dans les vallées entre les montagnes, et elle y est restée. Il en reste ceci : une côte faite d'anses profondes, étroites et ramifiées, des montagnes plongeant droit dans l'eau salée.",
+      c4p3: "Cette forme fait un vrai travail. L'eau riche en nutriments que les rivières font descendre ne peut pas s'échapper facilement vers le large — les baies sont repliées trop profondément pour cela. Et parce que l'eau près du rivage reste relativement peu profonde, la lumière atteint le fond. Les algues y poussent en abondance, et avec elles tout ce qui fait la réputation de cette côte.",
+
+      c5n: "Chapitre cinq",
+      c5h: "Les plongeuses",
+      c5p1: "Une <em>ama</em> est une plongeuse qui prend ce que la mer donne sans aucun équipement respiratoire — ni bouteille, ni narguilé. Une inspiration, et elle descend.",
+      c5p2: "Ise-Shima, et Toba et Shima en particulier, abrite la plus importante culture ama du Japon.",
+      c5p3: "Il n'est pas difficile de voir pourquoi elle a pris racine ici plutôt qu'ailleurs. L'eau près du rivage est assez peu profonde pour plonger en apnée. La côte découpée et compliquée est pleine de ce qui vaut la peine d'être pêché. Le lieu et la pratique s'accordent si bien que cette culture est devenue inséparable de la région.",
+      c5p4: "Et en retour, ce que les plongeuses remontent est offert au Jingu.",
+
+      c6n: "Chapitre six",
+      c6h: "La perle",
+      c6p1: "Ise-Shima — Toba et Shima — est le lieu où la perliculture a commencé. La première perle de culture au monde y a été produite.",
+      c6p2: "Pourquoi ici, alors ?",
+      c6p3: "En partie à cause des baies elles-mêmes : chacune offre les conditions qu'exige une ferme perlière, et un abri contre les vagues qui détruiraient autrement le travail.",
+      c6p4: "En partie à cause de la baie d'Ago en particulier, où le littoral replié rend l'eau exceptionnellement riche en nutriments. Un perliculteur d'ici nous a dit que c'est l'une des choses dont on ne peut tout simplement pas se passer.",
+      c6p5: "Et en partie grâce aux plongeuses. Dans les années où la perliculture se cherchait encore, ce sont les ama qui remontaient les huîtres akoya sur lesquelles on l'expérimentait. Une fois la culture lancée, ce sont encore les ama — celles qui savaient travailler sur le fond en une seule inspiration — qui nettoyaient les coquilles et les déposaient dans l'eau. La perle qui a fait connaître cette région n'aurait pas existé sans elles.",
+
+      clN: "Pour finir",
+      clH: "Le cycle",
+      cl1: "Le paysage, la culture et l'histoire, chacun soutenant le suivant — et chacun recevant en retour respect et gratitude. C'est le cycle sur lequel cette région fonctionne, et on ne peut en retirer aucune partie.",
+      cl2: "Au centre de ce cycle se tient le Jingu, et dans le Jingu se trouve Amaterasu-Omikami, la grande divinité ancestrale du peuple japonais. C'est peut-être pour cela que ce respect et cette gratitude sont si profondément inscrits dans le cœur japonais.",
+      cl3: "Et c'est peut-être là que commence discrètement ce que l'on dit partout dans le monde des voyageurs japonais : qu'ils sont courtois, que leurs manières sont bonnes.",
+
+      ct1: "Venez vous y tenir",
+      ct2: "Chaque partie de ce cycle est un endroit où vous pouvez aller",
+      ct3: "Nous proposons de petites visites privées à Ise-Shima, en anglais — votre groupe seul, dans notre voiture, à votre rythme. Et quand nous vous indiquons un endroit qui n'est pas le nôtre, c'est parce qu'on y ressent vraiment Ise-Shima.",
+
+      cat1: "Où dormir",
+      ikE: "Shima — Kokufu",
+      ikW: "Une villa privée pour un seul groupe par jour",
+      ik1: "Le meilleur endroit que nous connaissions pour ressentir la nature d'Ise-Shima, l'air qui la traverse, et le lien avec ceux qui vivent ici. Un seul groupe par jour, pas davantage : une maison entièrement privée entourée d'arbres, à une minute de la mer, avec sauna, bain et équipement de barbecue.",
+      ik2: "La plage à une minute à pied est un spot de surf réputé. En la longeant, on trouve des cafés et des boutiques de surf, et les gens que l'on y croise sont peut-être exactement ce qu'est un lien avec ceux qui vivent ici. Le sauna, et les arbres qui entourent la maison, vous font sentir sur votre peau les saisons du parc national d'Ise-Shima.",
+      ikB: "En savoir plus",
+
+      cat2: "Expériences et activités",
+      t1E: "La visite",
+      t1H: "Visite d'Ise-Shima",
+      t1P: "Parcourez le Naiku et les bois qui l'entourent, puis embrassez d'un seul regard toute la côte aux vallées englouties depuis l'observatoire de Yokoyama.",
+      tN: "Prise en charge et retour à l'hôtel inclus.",
+      t1G: "Visite d'Ise-Shima",
+      t2E: "La perle",
+      t2H: "Une ferme perlière akoya en activité",
+      t2P: "Ouvrez une huître et sortez votre propre perle dans la baie où la perle de culture a été inventée — ou faites-en un bijou à porter.",
+      t2G: "Expériences perlières",
+
+      cat3: "Guide mobile pour cette région",
+      mgE: "Guide numérique",
+      mgH: "Guide mobile Ise-Shima",
+      mgW: "47 lieux · 5 langues · à vous pour toujours",
+      mgP: "La plupart des visiteurs voient le sanctuaire et repartent. Celui-ci est pour ceux qui veulent rester un peu plus longtemps — les endroits où nous allons vraiment, dans votre poche.",
+      mgB: "Voir ce qu'il contient",
+
+      cf1: "Une visite sur mesure est également possible, en option payante sur la visite d'Ise-Shima.",
+      cf2: "Nous contacter",
+      fT: "Visites privées à Ise-Shima, guidées par un local"
+    },
+
+    /* ---------------- Deutsch ---------------- */
+    de: {
+      _title: "Der Kreislauf von Ise-Shima — ein Schrein, eine Küste, ihre Taucherinnen und ihre Perlen",
+      n1: "Touren", n2: "Kontakt", fl2: "Perlen", fl3: "Mobiler Guide",
+
+      h1: "Ise-Shima, Mie — Japan",
+      h2: "Der Kreislauf von <span style='white-space:nowrap'>Ise-Shima</span>",
+      h3: "Berge, Wasser, Taucherinnen und Perlen — und warum sie alle zur selben Geschichte gehören.",
+      h4: "Lesen",
+
+      o1: "In Ise-Shima tragen die Kultur, die Geschichte, die eigenartige Form des Landes und die Menschen, die darauf leben, einander. An einem gewöhnlichen Tag bemerkt das fast niemand. Und doch erkennt hier jeder, still und irgendwo, diesen Zusammenhang.",
+      o2: "Was folgt, ist der Versuch, ihn festzuhalten: was womit verbunden ist, und warum ein Ort, der auf den ersten Blick nichts Besonderes hat, die geistige Heimat der Japaner genannt wird und so viele von ihnen immer wieder zurückholt.",
+
+      c1n: "Kapitel eins",
+      c1h: "Der Schrein in der Mitte",
+      c1p1: "Im Zentrum von allem, was sich in dieser Region verbindet, steht Jingu — der Schrein von Ise.",
+      c1p2: "Unter den rund 80.000 Schreinen Japans gilt Jingu als ein Schrein für sich. Der Name meint kein einzelnes Gebäude. Er umfasst insgesamt 125 Schreine: Naiku und Geku, die die meisten meinen, wenn sie <em>Ise Jingu</em> sagen, und sehr viele weitere darüber hinaus.",
+      c1p3: "Über die Hallen hinaus gehören zu Jingu etwa 5.500 Hektar Wald, dazu heilige Reisfelder und die Orte, an denen Salz gewonnen wird. Das ist ein Viertel der Stadt Ise — ungefähr so groß wie der Tokioter Bezirk Setagaya.",
+      c1p4: "Und es ist der Wald, mehr noch als die Gebäude, der diesen Schrein mit allem um ihn herum verbindet.",
+
+      c2n: "Kapitel zwei",
+      c2h: "Wohin das Wasser geht",
+      c2p1: "Regen fällt auf diese Berge. Der Wald nimmt ihn auf, und ebenso der tiefe, nährstoffreiche Boden darunter.",
+      c2p2: "Was wieder herausläuft, speist den Miyagawa, den Isuzugawa und die kleineren Flüsse von Ise-Shima — Wasser, das die Nährstoffe des Waldbodens mit sich trägt. Diese Flüsse münden in die Ise-Bucht und die Ago-Bucht, und die Buchten halten, was ankommt.",
+      c2p3: "Von dort zieht es wieder hinaus, in das Meer rund um die Halbinsel. Und vor der Küste verläuft der Kuroshio, eine warme Strömung aus dem Süden. Wo diese warme Strömung auf das nährstoffreiche Wasser trifft, vermehrt sich das Plankton — und wo es Plankton im Überfluss gibt, ist alles, was sich davon ernährt.",
+      c2p4: "Daher kommt der Reichtum dieser Küste. Nicht vom Meer allein. Von einem Wald, von mehreren Regentagen und von einem langen Weg bergab.",
+
+      c3n: "Kapitel drei",
+      c3h: "Warum hier",
+      c3p1: "Wissen Sie, warum Ise als Ort für Jingu gewählt wurde?",
+      c3p2: "Im Naiku — Kotai Jingu, dem Schrein in seinem Herzen — wird Amaterasu-Omikami verehrt. Sie ist die Gottheit der Sonne und zugleich die Ahnengottheit des Kaiserhauses und die große Ahnengottheit des japanischen Volkes.",
+      c3p3: "Yamatohime-no-Mikoto, Tochter des elften Kaisers Suinin, brach auf, um den Ort zu finden, an dem Amaterasu verehrt werden sollte. Sie zog suchend durch Nara, Mie, Shiga und andere Gegenden. Und als sie nach Ise kam, soll Amaterasu ihr gesagt haben:",
+      c3q: "„Dieses Land Ise, des göttlichen Windes, ist ein Land, in das die Wellen aus der fernen ewigen Welt hereinkommen, Woge auf Woge, und wieder zurückkehren. Es ist ein abgeschiedenes Land, nahe der Hauptstadt, und ein schönes. Hier möchte ich bleiben.“",
+      c3c: "Amaterasu-Omikami zu Yamatohime-no-Mikoto",
+      c3p4: "Und so wurde Jingu hier errichtet: um Amaterasu-Omikami zu verehren und der Ort zu sein, an dem für Frieden und Gedeihen dieses Landes gebetet wird.",
+
+      c4n: "Kapitel vier",
+      c4h: "Die versunkenen Täler",
+      c4p1: "Das Zweite, was diesen Ort ausmacht, ist die Form seiner Küste — eine sogenannte Riaküste.",
+      c4p2: "Am Ende der Eiszeit schmolzen die Gletscher und das Meer stieg. Das Wasser drang in die Täler zwischen den Bergen und blieb dort. Übrig geblieben ist dies: eine Küste aus tiefen, schmalen, verzweigten Buchten, Berge, die unmittelbar ins Salzwasser abfallen.",
+      c4p3: "Diese Form leistet echte Arbeit. Das nährstoffreiche Wasser, das die Flüsse herabbringen, kann nicht ohne Weiteres ins offene Meer entweichen — dafür sind die Buchten zu tief gefaltet. Und weil das Wasser nahe am Ufer verhältnismäßig flach bleibt, reicht das Sonnenlicht bis zum Grund. In diesem Licht wachsen Algen dicht, und mit ihnen alles, wofür diese Küste bekannt ist.",
+
+      c5n: "Kapitel fünf",
+      c5h: "Die Taucherinnen",
+      c5p1: "Eine <em>Ama</em> ist eine Taucherin, die nimmt, was das Meer gibt, ganz ohne Atemgerät — keine Flasche, kein Schlauch. Ein Atemzug, und hinunter.",
+      c5p2: "Ise-Shima, und besonders Toba und Shima, trägt die größte Ama-Kultur Japans.",
+      c5p3: "Es ist nicht schwer zu sehen, warum sie gerade hier Wurzeln schlug. Das Wasser nahe am Ufer ist flach genug zum Apnoetauchen. Die zerklüftete, verwinkelte Küste ist voll von dem, wofür sich das Tauchen lohnt. Ort und Handwerk passen so gut zueinander, dass die Kultur von der Region nicht mehr zu trennen ist.",
+      c5p4: "Und zum Dank wird, was die Taucherinnen heraufholen, Jingu dargebracht.",
+
+      c6n: "Kapitel sechs",
+      c6h: "Die Perle",
+      c6p1: "Ise-Shima — Toba und Shima — ist der Ort, an dem die Perlenzucht begann. Die erste Zuchtperle der Welt entstand hier.",
+      c6p2: "Warum also hier?",
+      c6p3: "Zum Teil wegen der Buchten selbst: jede bietet die Bedingungen, die eine Perlenfarm braucht, und Schutz vor den Wellen, die die Arbeit sonst zerstören würden.",
+      c6p4: "Zum Teil wegen der Ago-Bucht im Besonderen, wo die gefaltete Riaküste das Wasser ungewöhnlich nährstoffreich macht. Ein Perlenzüchter von hier sagte uns, darauf könne man schlicht nicht verzichten.",
+      c6p5: "Und zum Teil wegen der Taucherinnen. In den Jahren, als die Perlenzucht noch erprobt wurde, waren es die Ama, die die Akoya-Austern heraufholten, an denen man sie erprobte. Als die Zucht lief, waren es wieder die Ama — jene mit dem Können, auf einen Atemzug am Meeresgrund zu arbeiten —, die die Muscheln säuberten und ins Wasser setzten. Die Perle, die diese Region bekannt machte, hätte es ohne sie nicht gegeben.",
+
+      clN: "Zum Schluss",
+      clH: "Der Kreislauf",
+      cl1: "Landschaft, Kultur und Geschichte, jede trägt die nächste — und jeder wird dafür Achtung und Dankbarkeit entgegengebracht. Das ist der Kreislauf, von dem diese Region lebt, und kein Teil davon lässt sich herausnehmen.",
+      cl2: "Im Zentrum dieses Kreislaufs steht Jingu, und in Jingu ist Amaterasu-Omikami, die große Ahnengottheit des japanischen Volkes. Vielleicht sind deshalb diese Achtung und diese Dankbarkeit so tief ins japanische Herz eingeschrieben.",
+      cl3: "Und vielleicht beginnt dort, ganz leise, das, was man überall auf der Welt über japanische Reisende sagt — dass sie höflich sind, dass ihre Manieren gut sind.",
+
+      ct1: "Kommen Sie und stellen Sie sich hinein",
+      ct2: "Jeder Teil dieses Kreislaufs ist ein Ort, an den Sie gehen können",
+      ct3: "Wir machen kleine private Touren in Ise-Shima auf Englisch — nur Ihre eigene Gruppe, in unserem Auto, in Ihrem Tempo. Und wenn wir auf einen Ort hinweisen, der nicht unserer ist, dann weil man Ise-Shima dort wirklich spüren kann.",
+
+      cat1: "Übernachten",
+      ikE: "Shima — Kokufu",
+      ikW: "Eine private Villa für eine Gruppe pro Tag",
+      ik1: "Der beste Ort, den wir kennen, um die Natur von Ise-Shima zu spüren, die Luft, die hindurchzieht, und die Verbindung zu den Menschen, die hier leben. Eine Gruppe pro Tag und nicht mehr: ein vollständig privates Haus, von Bäumen umgeben, eine Minute vom Meer, mit Sauna, Bad und Grillausstattung.",
+      ik2: "Der Strand eine Gehminute entfernt ist ein bekannter Surfspot. Geht man ihn entlang, findet man Cafés und Surfshops, und die Menschen, denen man dort begegnet, sind vielleicht genau das, was eine Verbindung zu den Hiesigen ausmacht. Die Sauna und die Bäume rund um das Haus lassen Sie die Jahreszeiten des Ise-Shima-Nationalparks am eigenen Leib spüren.",
+      ikB: "Mehr erfahren",
+
+      cat2: "Erlebnisse und Aktivitäten",
+      t1E: "Die Tour",
+      t1H: "Ise-Shima-Tour",
+      t1P: "Gehen Sie durch den Naiku und die Wälder ringsum, und sehen Sie vom Yokoyama-Aussichtspunkt die ganze Küste der versunkenen Täler auf einen Blick.",
+      tN: "Abholung und Rückfahrt zum Hotel inbegriffen.",
+      t1G: "Ise-Shima-Tour",
+      t2E: "Die Perle",
+      t2H: "Eine arbeitende Akoya-Perlenfarm",
+      t2P: "Öffnen Sie eine Auster und holen Sie Ihre eigene Perle heraus, in der Bucht, in der die Zuchtperle erfunden wurde — oder lassen Sie ein Schmuckstück daraus machen.",
+      t2G: "Perlen-Erlebnisse",
+
+      cat3: "Mobiler Guide für diese Region",
+      mgE: "Digitaler Guide",
+      mgH: "Mobiler Guide Ise-Shima",
+      mgW: "47 Orte · 5 Sprachen · bleibt Ihnen",
+      mgP: "Die meisten Besucher sehen den Schrein und ziehen weiter. Dieser hier ist für die, die etwas länger bleiben wollen — die Orte, an die wir wirklich gehen, in Ihrer Tasche.",
+      mgB: "Sehen, was drin ist",
+
+      cf1: "Eine individuelle Tour ist ebenfalls möglich, als kostenpflichtige Option zur Ise-Shima-Tour.",
+      cf2: "Kontakt aufnehmen",
+      fT: "Private Touren in Ise-Shima, geführt von einem Einheimischen"
+    },
+
+    /* ---------------- Español ---------------- */
+    es: {
+      _title: "El Ciclo de Ise-Shima — un santuario, una costa, sus buceadoras y sus perlas",
+      n1: "Tours", n2: "Contacto", fl2: "Perlas", fl3: "Guía móvil",
+
+      h1: "Ise-Shima, Mie — Japón",
+      h2: "El Ciclo de <span style='white-space:nowrap'>Ise-Shima</span>",
+      h3: "Montañas, agua, buceadoras y perlas: por qué todo pertenece a la misma historia.",
+      h4: "Leer",
+
+      o1: "En Ise-Shima, la cultura, la historia, la extraña forma de la tierra y la gente que vive sobre ella se sostienen mutuamente. Casi nadie lo nota en el transcurso de un día cualquiera. Y, sin embargo, en algún lugar, en silencio, todos aquí reconocen esa conexión.",
+      o2: "Lo que sigue es un intento de ponerlo por escrito: qué está unido a qué, y por qué un lugar que a primera vista no tiene nada de particular se llama el hogar espiritual de los japoneses y atrae de vuelta a tantos de ellos.",
+
+      c1n: "Capítulo uno",
+      c1h: "El santuario en el centro",
+      c1p1: "En el centro de todo lo que se conecta en esta región está Jingu, el Santuario de Ise.",
+      c1p2: "Entre los aproximadamente 80.000 santuarios de Japón, de Jingu se habla como de algo aparte. El nombre no designa un solo edificio. Abarca 125 santuarios en total: el Naiku y el Geku, en los que piensa la mayoría al decir <em>Ise Jingu</em>, y muchos más allá de ellos.",
+      c1p3: "Más allá de los pabellones, Jingu posee unas 5.500 hectáreas de bosque, además de arrozales sagrados y los lugares donde se elabora la sal. Eso es una cuarta parte de la ciudad de Ise, aproximadamente el tamaño del distrito tokiota de Setagaya.",
+      c1p4: "Y es el bosque, más que los edificios, lo que une este santuario con todo lo que lo rodea.",
+
+      c2n: "Capítulo dos",
+      c2h: "Adónde va el agua",
+      c2p1: "La lluvia cae sobre esas montañas. El bosque la absorbe, y también el suelo profundo y rico en nutrientes que hay debajo.",
+      c2p2: "Lo que vuelve a salir alimenta el Miyagawa, el Isuzugawa y los ríos menores de Ise-Shima: agua que arrastra consigo el alimento del suelo del bosque. Esos ríos desembocan en la bahía de Ise y la bahía de Ago, y las bahías retienen lo que llega.",
+      c2p3: "Desde allí vuelve a salir, hacia el mar que rodea la península. Y mar adentro corre el Kuroshio, una corriente cálida que sube desde el sur. Donde esa corriente cálida se encuentra con esta agua cargada de nutrientes, el plancton se multiplica, y donde hay plancton en abundancia está todo lo que se alimenta de él.",
+      c2p4: "De ahí viene la riqueza de esta costa. No solo del mar. De un bosque, de unos días de lluvia y de un largo descenso.",
+
+      c3n: "Capítulo tres",
+      c3h: "Por qué aquí",
+      c3p1: "¿Sabe por qué se eligió Ise como lugar para Jingu?",
+      c3p2: "El Naiku — Kotai Jingu, el santuario que está en su corazón — consagra a Amaterasu-Omikami. Es la deidad del sol y, al mismo tiempo, la deidad ancestral del linaje imperial y la gran deidad ancestral del pueblo japonés.",
+      c3p3: "Yamatohime-no-Mikoto, hija del undécimo emperador, Suinin, partió en busca del lugar donde debía consagrarse a Amaterasu. Recorrió Nara, Mie, Shiga y otras tierras, buscando. Y cuando llegó a Ise, se dice que Amaterasu le dijo:",
+      c3q: "«Esta tierra de Ise, la del viento divino, es una tierra a la que llegan las olas del lejano mundo eterno, ola tras ola, y regresan. Es una tierra apartada, cercana a la capital, y hermosa. Aquí deseo quedarme.»",
+      c3c: "Amaterasu-Omikami, a Yamatohime-no-Mikoto",
+      c3p4: "Y así se situó Jingu aquí: para consagrar a Amaterasu-Omikami y para ser el lugar donde se reza por la paz y la prosperidad de este país.",
+
+      c4n: "Capítulo cuatro",
+      c4h: "Los valles sumergidos",
+      c4p1: "Lo segundo que hace de este lugar lo que es, es la forma de su costa: lo que se llama una costa de rías.",
+      c4p2: "Al final de la glaciación los glaciares se derritieron y el mar subió. El agua entró en los valles que quedaban entre las montañas y se quedó allí. Lo que resultó es esto: una costa de ensenadas profundas, estrechas y ramificadas, montañas que caen directamente al agua salada.",
+      c4p3: "Esa forma hace un trabajo real. El agua rica en nutrientes que bajan los ríos no puede escapar fácilmente al mar abierto: las bahías están plegadas demasiado hondo para eso. Y como el agua cercana a la orilla se mantiene relativamente poco profunda, la luz del sol llega hasta el fondo. Las algas crecen densas en esa luz, y con ellas todo aquello por lo que se conoce esta costa.",
+
+      c5n: "Capítulo cinco",
+      c5h: "Las buceadoras",
+      c5p1: "Una <em>ama</em> es una buceadora que toma lo que el mar da sin ningún equipo de respiración: sin botella, sin manguera. Una inspiración, y abajo.",
+      c5p2: "Ise-Shima, y Toba y Shima en particular, alberga la mayor cultura ama de Japón.",
+      c5p3: "No es difícil ver por qué arraigó aquí y no en otra parte. El agua cerca de la orilla es lo bastante somera para bucear en apnea. La costa quebrada y enrevesada está llena de aquello por lo que vale la pena sumergirse. El lugar y el oficio encajan tan bien que la cultura se volvió inseparable de la región.",
+      c5p4: "Y a cambio de eso, lo que las buceadoras sacan se ofrece a Jingu.",
+
+      c6n: "Capítulo seis",
+      c6h: "La perla",
+      c6p1: "Ise-Shima — Toba y Shima — es donde comenzó el cultivo de perlas. La primera perla cultivada del mundo se produjo aquí.",
+      c6p2: "¿Y por qué aquí?",
+      c6p3: "En parte por las propias bahías: cada una ofrece las condiciones que necesita una granja de perlas y abrigo frente a las olas que, de otro modo, destruirían el trabajo.",
+      c6p4: "En parte por la bahía de Ago en concreto, donde la costa de rías plegada hace que el agua sea excepcionalmente rica en nutrientes. Un perlicultor de aquí nos dijo que es una de esas cosas de las que sencillamente no se puede prescindir.",
+      c6p5: "Y en parte por las buceadoras. En los años en que el cultivo de perlas aún se estaba resolviendo, fueron las ama quienes sacaban las ostras akoya con las que se experimentaba. Una vez en marcha el cultivo, fueron de nuevo las ama — las que tenían la destreza de trabajar en el fondo con una sola respiración — quienes limpiaban las conchas y las depositaban en el agua. La perla que dio a conocer esta región no habría existido sin ellas.",
+
+      clN: "Para terminar",
+      clH: "El ciclo",
+      cl1: "El paisaje, la cultura y la historia, cada uno sosteniendo al siguiente, y a cada uno se le devuelve respeto y gratitud. Ese es el ciclo con el que funciona esta región, y no se puede quitar ni una sola de sus partes.",
+      cl2: "En el centro de ese ciclo está Jingu, y en Jingu está Amaterasu-Omikami, la gran deidad ancestral del pueblo japonés. Quizá por eso ese respeto y esa gratitud están tan hondamente grabados en el corazón japonés.",
+      cl3: "Y quizá ahí empiece, en voz baja, eso que se dice en todo el mundo de los viajeros japoneses: que son corteses, que tienen buenos modales.",
+
+      ct1: "Venga y sitúese dentro",
+      ct2: "Cada parte de este ciclo es un lugar al que puede ir",
+      ct3: "Hacemos pequeños tours privados en Ise-Shima, en inglés: solo su grupo, en nuestro coche, a su ritmo. Y cuando le señalamos un lugar que no es nuestro, es porque allí se siente de verdad Ise-Shima.",
+
+      cat1: "Alojamiento",
+      ikE: "Shima — Kokufu",
+      ikW: "Una villa privada para un solo grupo al día",
+      ik1: "El mejor lugar que conocemos para sentir la naturaleza de Ise-Shima, el aire que la recorre y la conexión con quienes viven aquí. Un grupo al día y no más: una casa completamente privada rodeada de árboles, a un minuto del mar, con sauna, baño y equipo de barbacoa.",
+      ik2: "La playa, a un minuto a pie, es un conocido punto de surf. Si se camina por ella hay cafés y tiendas de surf, y la gente con la que uno se cruza allí es quizá exactamente eso que llamamos conexión con quienes viven aquí. La sauna y los árboles que rodean la casa le permiten sentir en la piel las estaciones del Parque Nacional de Ise-Shima.",
+      ikB: "Ver más",
+
+      cat2: "Experiencias y actividades",
+      t1E: "El tour",
+      t1H: "Tour por Ise-Shima",
+      t1P: "Recorra el Naiku y los bosques que lo rodean, y vea de una sola vez toda la costa de valles sumergidos desde el mirador de Yokoyama.",
+      tN: "Recogida y regreso al hotel incluidos.",
+      t1G: "Tour por Ise-Shima",
+      t2E: "La perla",
+      t2H: "Una granja de perlas akoya en activo",
+      t2P: "Abra una ostra y saque su propia perla en la bahía donde se inventó la perla cultivada, o conviértala en algo que pueda llevar puesto.",
+      t2G: "Experiencias con perlas",
+
+      cat3: "Guía móvil para esta región",
+      mgE: "Guía digital",
+      mgH: "Guía móvil Ise-Shima",
+      mgW: "47 lugares · 5 idiomas · suya para siempre",
+      mgP: "La mayoría de los visitantes ven el santuario y siguen su camino. Esta es para quienes quieren quedarse un poco más: los lugares a los que vamos de verdad, en su bolsillo.",
+      mgB: "Ver qué incluye",
+
+      cf1: "También es posible un tour a medida, como opción de pago sobre el tour por Ise-Shima.",
+      cf2: "Contactar",
+      fT: "Tours privados en Ise-Shima, guiados por un local"
+    }
+  };
+
+  /* ---- 英語はHTML本文そのものなので、読み込み時にDOMから控えておく ---- */
+  var nodes = document.querySelectorAll('[data-t]');
+  var EN = {}, EN_TITLE = document.title;
+  for (var i = 0; i < nodes.length; i++) {
+    var k = nodes[i].getAttribute('data-t');
+    if (!(k in EN)) EN[k] = nodes[i].innerHTML;
+  }
+
+  var HTML_LANG = { en: 'en', jp: 'ja', fr: 'fr', de: 'de', es: 'es' };
+  var STORE = 'iseStoryLang';
+  var current = 'en';
+
+  function setLang(lang) {
+    if (!HTML_LANG[lang]) return;
+    var dict = (lang === 'en') ? EN : I18N[lang];
+    if (!dict) return;
+    current = lang;
+
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute('data-t');
+      var v = dict[k];
+      if (v == null) v = EN[k];          // 未翻訳のキーは英語のまま出す
+      if (v != null) nodes[i].innerHTML = v;
+    }
+
+    document.documentElement.lang = HTML_LANG[lang];
+    document.documentElement.setAttribute('data-lang', lang);
+    document.title = (lang === 'en') ? EN_TITLE : (dict._title || EN_TITLE);
+
+    var btns = document.querySelectorAll('.lang-btn');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].classList.toggle('is-on', btns[j].getAttribute('data-lang') === lang);
+    }
+    try { localStorage.setItem(STORE, lang); } catch (e) {}
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.lang-btn');
+    if (!b) return;
+    var lang = b.getAttribute('data-lang');
+    if (lang === current) return;
+    setLang(lang);
+    // どの言語が実際に使われているかを見る。翻訳を増やす判断材料になる
+    if (typeof gtag === 'function') {
+      gtag('event', 'click_lang', { lang: lang, page: 'ise_shima_story' });
+    }
+  });
+
+  /* ---- 初回は端末の言語に合わせる。一度選んだらその選択を覚える ---- */
+  var saved = null;
+  try { saved = localStorage.getItem(STORE); } catch (e) {}
+  if (!saved) {
+    var n = (navigator.language || 'en').toLowerCase();
+    if (n.indexOf('ja') === 0) saved = 'jp';
+    else if (n.indexOf('fr') === 0) saved = 'fr';
+    else if (n.indexOf('de') === 0) saved = 'de';
+    else if (n.indexOf('es') === 0) saved = 'es';
+  }
+  if (saved && saved !== 'en') setLang(saved);
 })();
 </script>
 
