@@ -23,6 +23,8 @@
       if (a.classList.contains('digital-guide-btn')) name = 'click_mobile_guide';
       // 地域の話題ボタン。海女・真珠・国立公園・神宮のどれに関心が集まるかを見る
       else if (a.classList.contains('why-tag'))      name = 'click_topic';
+      // 読み物ページへの入口。じっくり読む気のある訪問者がどれだけいるかを見る
+      else if (href.indexOf('/ise-shima-story') >= 0) name = 'click_story_page';
       else if (href.indexOf('/book') >= 0)           name = 'click_book_tour';
       else if (href.indexOf('/review') >= 0)         name = 'click_review';
       else if (href.indexOf('instagram.com') >= 0)   name = 'click_instagram';
@@ -939,6 +941,41 @@
     }
     .why-more { margin-top: 1.3em !important; }
 
+    /* 読み物ページへの入口。もっと知りたい人だけが開く、静かな一枚 */
+    .why-story {
+      display: block; margin-top: 2.2em; padding: 26px 28px;
+      background: #fffdf8; border: 1px solid rgba(0,0,0,0.13); border-radius: 4px;
+      text-decoration: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    .why-story:hover {
+      border-color: rgba(200,50,30,0.42);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+      transform: translateY(-2px);
+    }
+    .why-story-k {
+      display: block; font-family: 'Inter', sans-serif; font-size: 0.62rem;
+      font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--red, #c8321e); margin-bottom: 11px;
+    }
+    .why-story-h {
+      display: block; font-family: 'Cormorant Garamond', serif; font-weight: 400;
+      font-size: clamp(1.45rem, 2.6vw, 1.85rem); line-height: 1.22;
+      color: #2b2118; margin-bottom: 9px;
+    }
+    .why-story-p {
+      display: block; font-size: 0.92rem; line-height: 1.75;
+      color: #4a443b; margin-bottom: 17px;
+    }
+    .why-story-go {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--red, #c8321e);
+    }
+    .why-story-go::after { content: '→'; transition: transform 0.25s ease; }
+    .why-story:hover .why-story-go::after { transform: translateX(3px); }
+    @media (max-width: 640px) { .why-story { padding: 22px 20px; } }
+
       /* この地域の特色を Google で調べるためのボタン。外部へ飛ぶので矢印を付けてある */
       .why-tags {
         display: flex; flex-wrap: wrap; justify-content: center;
@@ -1094,6 +1131,13 @@
         <p>This is where pearl cultivation first succeeded anywhere in the world — a place to learn about real pearls, and to experience their beauty. Here too are the spectacular scenery of the ria coastline, the seafood of Ise-Shima, and the culture of the ama divers. And Jingu, the Grand Shrine — the spiritual home of the Japanese people, said to be worth visiting once in a lifetime. If the weather is kind, the day closes with a sunset chosen as one of Japan's hundred best.</p>
         <p>No crowds. An unhurried pace. Time as full as this.</p>
         <p class="why-closing">A flow of time with nothing to rush for — people call this <em>Shima time</em>. And I think this, more than anything else, is the greatest appeal of Ise-Shima.</p>
+        <a class="why-story" href="/ise-shima-story/">
+          <span class="why-story-k">The long read</span>
+          <span class="why-story-h">The Cycle of Ise-Shima</span>
+          <span class="why-story-p">Mountains, water, divers and pearls — and why they all belong to the same story.</span>
+          <span class="why-story-go">Read the story</span>
+        </a>
+
         <p class="why-more">We also have other appealing experiences that only Ise-Shima can offer.</p>
         <div class="why-tags">
           <a class="why-tag" href="#guide">Ama Divers</a>
@@ -1503,11 +1547,9 @@
     </div>
 
     <!-- 紹介文はカードの下に置く。先に読ませるとツアーに辿り着く前に離脱するため -->
-    <p class="tours-intro">Every tour is fully private &mdash; your group only &mdash; and guided in English. Explore Ise Jingu, Japan's most sacred Shinto shrine, and the hidden gems of the ria coastline &mdash; quiet fishing villages, <em>ama</em> divers and local food. Or take part in the work of the region itself: a goma fire ritual at a temple founded in 742, or harvesting a real akoya pearl on Ago Bay, where the cultured pearl was invented.</p>
-      <!-- ツアー共通の考え方。伊勢志摩を代表する5トピックを名前で挙げ、検索とAIに拾わせる -->
+    <p class="tours-intro">Every tour is fully private &mdash; your group only &mdash; and guided in English. Explore Ise Jingu, Japan's most sacred Shinto shrine, and the hidden gems of the ria coastline &mdash; quiet fishing villages, <em>ama</em> divers and local food.</p>
       <div class="tours-ethos">
         <p>Every tour here is built on the same three things: an experience you can have only in this region, real access to local life, and a journey that stays comfortable from beginning to end.</p>
-        <p>Across these experiences you will meet the five subjects that define Ise-Shima &mdash; pearl farming, Ise Jingu, <em>ama</em> diving culture, Ise-Shima National Park, and what we call <em>Shima time</em>.</p>
         <!-- カスタムに対応できるのはベーシックツアーのみ。他の3つは内容が固定なので、ここで限定して書く。
              語はゲストが実際に使ったもの（custom / tailored / itinerary）を採用している -->
         <p>The Ise-Shima Tour can be customised as an option &mdash; tell us what you would like to see and we will build a tailored itinerary around you, including multi-day itineraries across Ise, Toba and Shima.</p>
