@@ -660,6 +660,59 @@
       .tours-intro { margin-top: 40px; }
     }
 
+    /* ── ツアー車両 ─────────────────────────────────────
+       ツアー一覧のすぐ下に置く。背景は変えず、上の細い罫線だけで区切る。
+       ツアーの話の続きとして読ませたいので、新しい色面にはしない。
+       見出しと本文の組みは .why-region に揃えてある（サイト内の新しい節の作法） */
+    .vehicles { padding-top: 0; }
+    .vehicles-inner {
+      max-width: 1000px; margin: 0 auto;
+      border-top: 1px solid rgba(0,0,0,0.1); padding-top: 64px;
+    }
+    .vehicles-inner h2 {
+      font-family: 'Cormorant Garamond', serif; font-weight: 400;
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.25;
+      margin: 0 0 26px; text-align: center; color: #2b2118;
+    }
+    .vehicles-lead {
+      max-width: 660px; margin: 0 auto 18px;
+      text-align: center; color: #5a5a5a;
+      font-family: 'Inter', sans-serif; font-weight: 300;
+      font-size: 15px; line-height: 1.85; text-wrap: balance;
+    }
+    /* オーナーの日本語原文。英文の下に小さく静かに置く。
+       和文が英文と同じ強さで出ると英語のページとして読みにくくなるため、
+       字を落として明朝で組み、署名のような一行として扱う */
+    .vehicles-lead-jp {
+      max-width: 620px; margin: 0 auto 46px;
+      text-align: center; color: #8a8178;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, serif;
+      font-size: 13px; line-height: 2.1; letter-spacing: 0.02em;
+      /* 和文は放っておくと最終行だけ極端に短くなる。行の長さを揃える。
+         auto-phrase は文節の切れ目で折り返す指定。対応していないブラウザでは
+         normal として無視されるだけなので、入れておいて害がない */
+      text-wrap: balance; word-break: auto-phrase;
+    }
+    .vehicles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .vehicles-grid figure { margin: 0; }
+    /* height: auto が無いと img の height 属性（787）がそのまま効いてしまい、
+       aspect-ratio が無視される。サイト内の他の画像は height を直接指定しているため
+       この問題が出ていないだけで、ここでは明示的に打ち消す必要がある */
+    .vehicles-grid img {
+      width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+      border-radius: 10px; display: block;
+    }
+    .vehicles-grid figcaption {
+      margin-top: 12px; text-align: center;
+      font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #8a8178;
+    }
+    @media (max-width: 760px) {
+      .vehicles-inner { padding-top: 50px; }
+      .vehicles-lead { margin-bottom: 34px; }
+      .vehicles-grid { grid-template-columns: 1fr; gap: 22px; }
+    }
+
     .tour-body.open { max-height: 14000px; }
     h4.section-title { height: 0; overflow: hidden; border: none; border-top: 1px solid rgba(0,0,0,0.1); margin: 38px 0; padding: 0; }
     .tour-body h4:not(.section-title) {
@@ -1612,6 +1665,32 @@
           <p class="cancel-policy-note">We are not responsible for injury, illness, loss or damage other than where it is caused by our own fault.</p>
           <p class="cancel-policy-legal">Full terms are set out in our <a href="https://guide.inakatour.com/legal">legal notice</a>.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOUR VEHICLES
+       ツアーの直後。移動そのものも体験の一部だという考えを、写真2枚と一文だけで示す。
+       本文はオーナー提供の日本語原文と、その英訳。
+       英文を主、和文を従にしているのは、このページ自体が英語で索引されているため。 -->
+  <section id="vehicles" class="vehicles">
+    <div class="vehicles-inner">
+      <h2>Our Tour Vehicles</h2>
+      <p class="vehicles-lead">We think of the journey between places as part of the tour itself &mdash; part of the memory, part of the experience. We want our guests to travel in comfort while they are with us.</p>
+      <p class="vehicles-lead-jp" lang="ja">移動もツアーの思い出、体験の一つと考え、私たちはゲストの皆様にツアー中の移動も快適に過ごしていただきたいと考えています。</p>
+      <div class="vehicles-grid">
+        <figure>
+          <img loading="lazy" decoding="async" width="1400" height="788"
+               src="images/vehicle-alphard.jpg"
+               alt="Toyota Alphard used for private Ise-Shima tours" />
+          <figcaption>Toyota Alphard</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" decoding="async" width="1400" height="788"
+               src="images/vehicle-cx8.jpg"
+               alt="Mazda CX-8 used for private Ise-Shima tours" />
+          <figcaption>Mazda CX-8</figcaption>
+        </figure>
       </div>
     </div>
   </section>
