@@ -674,24 +674,12 @@
       font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.25;
       margin: 0 0 26px; text-align: center; color: #2b2118;
     }
+    /* 和文を外したぶん、ここで写真までの間を取る（以前は和文が 46px 分担っていた） */
     .vehicles-lead {
-      max-width: 660px; margin: 0 auto 18px;
+      max-width: 660px; margin: 0 auto 46px;
       text-align: center; color: #5a5a5a;
       font-family: 'Inter', sans-serif; font-weight: 300;
       font-size: 15px; line-height: 1.85; text-wrap: balance;
-    }
-    /* オーナーの日本語原文。英文の下に小さく静かに置く。
-       和文が英文と同じ強さで出ると英語のページとして読みにくくなるため、
-       字を落として明朝で組み、署名のような一行として扱う */
-    .vehicles-lead-jp {
-      max-width: 620px; margin: 0 auto 46px;
-      text-align: center; color: #8a8178;
-      font-family: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, serif;
-      font-size: 13px; line-height: 2.1; letter-spacing: 0.02em;
-      /* 和文は放っておくと最終行だけ極端に短くなる。行の長さを揃える。
-         auto-phrase は文節の切れ目で折り返す指定。対応していないブラウザでは
-         normal として無視されるだけなので、入れておいて害がない */
-      text-wrap: balance; word-break: auto-phrase;
     }
     .vehicles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
     .vehicles-grid figure { margin: 0; }
@@ -1029,6 +1017,21 @@
     .why-story:hover .why-story-go::after { transform: translateX(3px); }
     @media (max-width: 640px) { .why-story { padding: 22px 20px; } }
 
+    /* モバイルガイドの下に置いた入口の受け皿。
+       幅はガイド本体（.digital-guide-inner）と同じ 960px に合わせ、
+       カード自体は 660px に抑えて、元の一枚の形のまま中央に置く。
+       罫線はガイドの話がここで終わることを示すためのもの */
+    .guide-story {
+      max-width: 960px; margin: 0 auto;
+      border-top: 1px solid rgba(0,0,0,0.12); padding-top: 56px; margin-top: 64px;
+    }
+    /* .why-story は本文の続きとして置かれていたので上の余白を持っている。
+       ここでは .guide-story 側が間合いを決めるため打ち消す */
+    .guide-story .why-story { max-width: 660px; margin: 0 auto; }
+    @media (max-width: 760px) {
+      .guide-story { padding-top: 42px; margin-top: 46px; }
+    }
+
       /* この地域の特色を Google で調べるためのボタン。外部へ飛ぶので矢印を付けてある */
       .why-tags {
         display: flex; flex-wrap: wrap; justify-content: center;
@@ -1183,13 +1186,7 @@
       <div class="why-lead">
         <p>This is where pearl cultivation first succeeded anywhere in the world — a place to learn about real pearls, and to experience their beauty. Here too are the spectacular scenery of the ria coastline, the seafood of Ise-Shima, and the culture of the ama divers. And Jingu, the Grand Shrine — the spiritual home of the Japanese people, said to be worth visiting once in a lifetime. If the weather is kind, the day closes with a sunset chosen as one of Japan's hundred best.</p>
         <p class="why-closing">A flow of time with nothing to rush for — people call this <em>Shima time</em>. And I think this, more than anything else, is the greatest appeal of Ise-Shima.</p>
-        <a class="why-story" href="/ise-shima-story/">
-          <span class="why-story-k">The long read</span>
-          <span class="why-story-h">The Cycle of Ise-Shima</span>
-          <span class="why-story-p">Mountains, water, divers and pearls — and why they all belong to the same story.</span>
-          <span class="why-story-go">Read the story</span>
-        </a>
-
+        <!-- 読み物ページへの入口はモバイルガイドの下に移した（2026-12-11、オーナー指示） -->
         <p class="why-more">We also have other appealing experiences that only Ise-Shima can offer.</p>
         <div class="why-tags">
           <a class="why-tag" href="#guide">Ama Divers</a>
@@ -1671,13 +1668,12 @@
 
   <!-- TOUR VEHICLES
        ツアーの直後。移動そのものも体験の一部だという考えを、写真2枚と一文だけで示す。
-       本文はオーナー提供の日本語原文と、その英訳。
-       英文を主、和文を従にしているのは、このページ自体が英語で索引されているため。 -->
+       本文はオーナー提供の日本語原文の英訳。
+       和文はオーナーの指示で削除（2026-12-11）。英語のページなので英文だけで通す。 -->
   <section id="vehicles" class="vehicles">
     <div class="vehicles-inner">
       <h2>Our Tour Vehicles</h2>
       <p class="vehicles-lead">We think of the journey between places as part of the tour itself &mdash; part of the memory, part of the experience. We want our guests to travel in comfort while they are with us.</p>
-      <p class="vehicles-lead-jp" lang="ja">移動もツアーの思い出、体験の一つと考え、私たちはゲストの皆様にツアー中の移動も快適に過ごしていただきたいと考えています。</p>
       <div class="vehicles-grid">
         <figure>
           <img loading="lazy" decoding="async" width="1400" height="788"
@@ -1716,6 +1712,18 @@
         <div class="digital-guide-price">¥1,100 <span data-en="· one-time purchase" data-jp="・買い切り" data-fr="· achat unique" data-de="· einmaliger Kauf" data-es="· compra única">· one-time purchase</span></div>
         <a href="https://guide.inakatour.com" class="digital-guide-btn" target="_blank" rel="noopener" data-en="See what's inside" data-jp="中身を見る" data-fr="Voir l'intérieur" data-de="Hineinschauen" data-es="Ver el interior">See what's inside</a>
       </div>
+    </div>
+
+    <!-- 読み物ページへの入口。
+         有料のガイドと取り違えられないよう、細い罫線で区切り、
+         無料で読める別のものだと分かる間合いを置く。 -->
+    <div class="guide-story">
+      <a class="why-story" href="/ise-shima-story/">
+        <span class="why-story-k">The long read</span>
+        <span class="why-story-h">The Cycle of Ise-Shima</span>
+        <span class="why-story-p">Mountains, water, divers and pearls — and why they all belong to the same story.</span>
+        <span class="why-story-go">Read the story</span>
+      </a>
     </div>
   </section>
 
