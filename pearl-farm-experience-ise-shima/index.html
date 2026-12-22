@@ -387,7 +387,6 @@
     .p-options-grid .p-option h3 { font-size: 1.45rem; }
     @media (max-width: 900px) {
       .p-options-grid { width: 100%; margin-left: 0; }
-      .p-section p.p-combine, .p-combine { width: 100%; margin-left: 0; }
     }
     @media (max-width: 820px) {
       .p-options-grid { grid-template-columns: 1fr; gap: 22px; }
@@ -487,6 +486,11 @@
       box-sizing: border-box; padding: 24px 28px;
       border: 1px solid var(--line); border-radius: 14px; background: #fbf8f1;
       font-size: 0.95rem; line-height: 1.9; color: var(--body);
+    }
+    /* 狭い画面でははみ出すので、左に広げた分を戻す。
+       上の基本指定より後に書かないと打ち消せない（詳細度が同じため後勝ち） */
+    @media (max-width: 900px) {
+      .p-section p.p-combine, .p-combine { margin-left: 0; width: 100%; }
     }
 
     .p-faq details { border-bottom: 1px solid var(--line); }
