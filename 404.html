@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, follow" />
+  <title>Page not found | Inaka Tours Japan</title>
+  <link rel="icon" href="/favicon.ico" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --red: #c8321e;
+      --cream: #f4f6ef;
+      --dark: #1a1a1a;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 34px;
+      padding: 48px 24px;
+      background: var(--cream);
+      color: var(--dark);
+      font-family: "Cormorant Garamond", serif;
+      text-align: center;
+    }
+
+    .logo img { height: 46px; display: block; }
+
+    h1 {
+      font-weight: 400;
+      font-size: clamp(2rem, 6vw, 2.9rem);
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+
+    p {
+      font-size: clamp(1.02rem, 2.6vw, 1.18rem);
+      line-height: 1.75;
+      color: rgba(26, 26, 26, 0.72);
+      max-width: 46ch;
+    }
+
+    .home {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 15px 36px;
+      background: var(--red);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 999px;
+      font-family: Montserrat, sans-serif;
+      font-size: 0.74rem;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: filter 0.25s ease, transform 0.25s ease;
+    }
+    .home:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .home:focus-visible { outline: 2px solid var(--dark); outline-offset: 3px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .home { transition: none; }
+      .home:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="logo" href="/">
+    <img src="/images/logo.png" alt="Inaka Tours Japan" width="140" height="46" />
+  </a>
+
+  <h1>Page not found</h1>
+
+  <p>The page you were looking for is not here.</p>
+
+  <a class="home" href="/">Inaka Tours Japan</a>
+
+</body>
+</html>
