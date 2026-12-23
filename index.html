@@ -986,57 +986,42 @@
     }
     .why-more { margin-top: 1.3em !important; }
 
-    /* 読み物ページへの入口。読み物ページ自体が暗い配色なので、
-       カードもその色にして「扉の向こう側」を先に見せる。
-       明るいベージュの中で一枚だけ沈むので、自然に目が留まる */
+    /* 読み物ページへの入口。もっと知りたい人だけが開く、静かな一枚 */
     .why-story {
-      display: block; margin-top: 2.2em; padding: 34px 36px;
-      background: #15170f; border: 1px solid rgba(236,233,224,0.10); border-radius: 4px;
+      display: block; margin-top: 2.2em; padding: 26px 28px;
+      background: #fffdf8; border: 1px solid rgba(0,0,0,0.13); border-radius: 4px;
       text-decoration: none;
       transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
     }
     .why-story:hover {
-      border-color: rgba(226,105,79,0.55);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.20);
-      transform: translateY(-3px);
+      border-color: rgba(200,50,30,0.42);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+      transform: translateY(-2px);
     }
     .why-story-k {
       display: block; font-family: 'Inter', sans-serif; font-size: 0.62rem;
       font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
-      color: #e2694f; margin-bottom: 13px;
+      color: var(--red, #c8321e); margin-bottom: 11px;
     }
     .why-story-h {
-      display: block; font-family: 'Cormorant Garamond', serif; font-weight: 300;
-      font-size: clamp(1.68rem, 3.2vw, 2.15rem); line-height: 1.18;
-      color: #ece9e0; margin-bottom: 11px;
+      display: block; font-family: 'Cormorant Garamond', serif; font-weight: 400;
+      font-size: clamp(1.45rem, 2.6vw, 1.85rem); line-height: 1.22;
+      color: #2b2118; margin-bottom: 9px;
     }
     .why-story-p {
-      display: block; font-size: 0.95rem; line-height: 1.75;
-      color: rgba(236,233,224,0.74); margin-bottom: 21px;
+      display: block; font-size: 0.92rem; line-height: 1.75;
+      color: #4a443b; margin-bottom: 17px;
     }
     .why-story-go {
       display: inline-flex; align-items: center; gap: 7px;
-      font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 500;
-      letter-spacing: 0.14em; text-transform: uppercase; color: #e2694f;
+      font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--red, #c8321e);
     }
     .why-story-go::after { content: '→'; transition: transform 0.25s ease; }
-    .why-story:hover .why-story-go::after { transform: translateX(4px); }
-    @media (max-width: 640px) { .why-story { padding: 26px 22px; } }
+    .why-story:hover .why-story-go::after { transform: translateX(3px); }
+    @media (max-width: 640px) { .why-story { padding: 22px 20px; } }
 
-    /* モバイルガイドの下に置いた入口の受け皿。
-       幅はガイド本体（.digital-guide-inner）と同じ 960px に合わせ、
-       カード自体は 660px に抑えて、元の一枚の形のまま中央に置く。
-       罫線はガイドの話がここで終わることを示すためのもの */
-    .guide-story {
-      max-width: 960px; margin: 0 auto;
-      border-top: 1px solid rgba(0,0,0,0.12); padding-top: 56px; margin-top: 64px;
-    }
-    /* .why-story は本文の続きとして置かれていたので上の余白を持っている。
-       ここでは .guide-story 側が間合いを決めるため打ち消す */
-    .guide-story .why-story { max-width: 720px; margin: 0 auto; }
-    @media (max-width: 760px) {
-      .guide-story { padding-top: 42px; margin-top: 46px; }
-    }
+/* .guide-story の CSS は、入口を why 節へ移したため不要になり削除（2026-12-23） */
 
       /* この地域の特色を Google で調べるためのボタン。外部へ飛ぶので矢印を付けてある */
       .why-tags {
@@ -1190,9 +1175,15 @@
       <p class="why-kicker">Why come to Ise-Shima</p>
       <h2>What is the appeal of this region?</h2>
       <div class="why-lead">
-        <p>This is where pearl cultivation first succeeded anywhere in the world — a place to learn about real pearls, and to experience their beauty. Here too are the spectacular scenery of the ria coastline, the seafood of Ise-Shima, and the culture of the ama divers. And Jingu, the Grand Shrine — the spiritual home of the Japanese people, said to be worth visiting once in a lifetime. If the weather is kind, the day closes with a sunset chosen as one of Japan's hundred best.</p>
-        <p class="why-closing">A flow of time with nothing to rush for — people call this <em>Shima time</em>. And I think this, more than anything else, is the greatest appeal of Ise-Shima.</p>
-        <!-- 読み物ページへの入口はモバイルガイドの下に移した（2026-12-11、オーナー指示） -->
+        <p class="why-closing">Here there is a flow of time with nothing to rush for — people call this <em>Shima time</em>. And I think this, more than anything else, is the greatest appeal of Ise-Shima.</p>
+        <!-- 読み物ページへの入口。2026-12-23、オーナー指示でモバイルガイドの下からここへ移した。
+             ページ上部に置くことで、読み物に気づかれないまま離脱するのを防ぐ -->
+        <a class="why-story" href="/ise-shima-story/">
+          <span class="why-story-k">The long read</span>
+          <span class="why-story-h">The Cycle of Ise-Shima</span>
+          <span class="why-story-p">Mountains, water, divers and pearls — and why they all belong to the same story.</span>
+          <span class="why-story-go">Read the story</span>
+        </a>
         <p class="why-more">There are other things to do in Mie, Japan that only Ise-Shima can offer.</p>
         <div class="why-tags">
           <a class="why-tag" href="#guide">Ama Divers</a>
@@ -1726,17 +1717,6 @@
       </div>
     </div>
 
-    <!-- 読み物ページへの入口。
-         有料のガイドと取り違えられないよう、細い罫線で区切り、
-         無料で読める別のものだと分かる間合いを置く。 -->
-    <div class="guide-story">
-      <a class="why-story" href="/ise-shima-story/">
-        <span class="why-story-k">The long read</span>
-        <span class="why-story-h">The Cycle of Ise-Shima</span>
-        <span class="why-story-p">Mountains, water, divers and pearls — and why they all belong to the same story.</span>
-        <span class="why-story-go">Read the story</span>
-      </a>
-    </div>
   </section>
 
   <section id="about" class="about-me">
