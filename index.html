@@ -986,40 +986,42 @@
     }
     .why-more { margin-top: 1.3em !important; }
 
-    /* 読み物ページへの入口。もっと知りたい人だけが開く、静かな一枚 */
+    /* 読み物ページへの入口。読み物ページ自体が暗い配色なので、
+       カードもその色にして「扉の向こう側」を先に見せる。
+       明るいベージュの中で一枚だけ沈むので、自然に目が留まる */
     .why-story {
-      display: block; margin-top: 2.2em; padding: 26px 28px;
-      background: #fffdf8; border: 1px solid rgba(0,0,0,0.13); border-radius: 4px;
+      display: block; margin-top: 2.2em; padding: 34px 36px;
+      background: #15170f; border: 1px solid rgba(236,233,224,0.10); border-radius: 4px;
       text-decoration: none;
       transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
     }
     .why-story:hover {
-      border-color: rgba(200,50,30,0.42);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.07);
-      transform: translateY(-2px);
+      border-color: rgba(226,105,79,0.55);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.20);
+      transform: translateY(-3px);
     }
     .why-story-k {
       display: block; font-family: 'Inter', sans-serif; font-size: 0.62rem;
       font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--red, #c8321e); margin-bottom: 11px;
+      color: #e2694f; margin-bottom: 13px;
     }
     .why-story-h {
-      display: block; font-family: 'Cormorant Garamond', serif; font-weight: 400;
-      font-size: clamp(1.45rem, 2.6vw, 1.85rem); line-height: 1.22;
-      color: #2b2118; margin-bottom: 9px;
+      display: block; font-family: 'Cormorant Garamond', serif; font-weight: 300;
+      font-size: clamp(1.68rem, 3.2vw, 2.15rem); line-height: 1.18;
+      color: #ece9e0; margin-bottom: 11px;
     }
     .why-story-p {
-      display: block; font-size: 0.92rem; line-height: 1.75;
-      color: #4a443b; margin-bottom: 17px;
+      display: block; font-size: 0.95rem; line-height: 1.75;
+      color: rgba(236,233,224,0.74); margin-bottom: 21px;
     }
     .why-story-go {
       display: inline-flex; align-items: center; gap: 7px;
-      font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 500;
-      letter-spacing: 0.14em; text-transform: uppercase; color: var(--red, #c8321e);
+      font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #e2694f;
     }
     .why-story-go::after { content: '→'; transition: transform 0.25s ease; }
-    .why-story:hover .why-story-go::after { transform: translateX(3px); }
-    @media (max-width: 640px) { .why-story { padding: 22px 20px; } }
+    .why-story:hover .why-story-go::after { transform: translateX(4px); }
+    @media (max-width: 640px) { .why-story { padding: 26px 22px; } }
 
     /* モバイルガイドの下に置いた入口の受け皿。
        幅はガイド本体（.digital-guide-inner）と同じ 960px に合わせ、
@@ -1031,7 +1033,7 @@
     }
     /* .why-story は本文の続きとして置かれていたので上の余白を持っている。
        ここでは .guide-story 側が間合いを決めるため打ち消す */
-    .guide-story .why-story { max-width: 660px; margin: 0 auto; }
+    .guide-story .why-story { max-width: 720px; margin: 0 auto; }
     @media (max-width: 760px) {
       .guide-story { padding-top: 42px; margin-top: 46px; }
     }
